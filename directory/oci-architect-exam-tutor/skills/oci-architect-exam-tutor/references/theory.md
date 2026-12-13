@@ -28,7 +28,7 @@ Scope: IAM, network, compute and storage, secure/scalable/cost-aware architectur
 | Private instance initiates external internet | NAT gateway | Return traffic permitted; unsolicited inbound is not |
 | Private access to supported Oracle services | Service gateway | Route to supported service CIDR label, proper IAM; not arbitrary internet |
 | Hybrid/private routing hub | DRG | Attach networks and build route distribution/import/export and return routes |
-| Same-region private VCN links | LPG or common DRG | No overlapping CIDRs; cross-tenancy authorization where relevant |
+| Same-region private VCN connectivity | LPG or common DRG | No overlapping CIDRs; cross-tenancy authorization where relevant |
 | Cross-region VCN | DRG remote peering | Routing and security both sides; non-overlap |
 | Dedicated private connectivity to on-prem | FastConnect | BGP exchanges routes, private circuit is not itself IPsec encryption |
 | Encrypted site-to-site connectivity | IPSec VPN via DRG | Two tunnels per connection; dynamic BGP or static routing as supported |
@@ -73,7 +73,7 @@ Scope: IAM, network, compute and storage, secure/scalable/cost-aware architectur
 | Archive | Restore before read | Cold retention; not instant retrieval |
 
 - Auto-tiering monitors eligible objects larger than 1 MiB, Standard to IA based on access patterns; does not auto-archive; eligibility and lifecycle conflicts apply. Explicit lifecycle rules can move to Archive or expire eligible objects.
-- Versioning preserves replaced/deleted object versions; not immutability. Bucket retention prevents protected overwrite/delete; time-bound starts from each object's last modification time; indefinite until rule removed, subject to locks. Active retention and enabled versioning cannot coexist. Uncommitted multipart uploads are not protected; lifecycle can change tier but not delete protected objects. PAR gives time-limited URL access, treat as bearer secret and scope carefully; public bucket is much broader. Replication is not the same as retention or independent backup.
+- Versioning preserves replaced/deleted object versions; not immutability. Bucket retention prevents protected overwrite/delete; time-bound starts from each object's last modification time; indefinite until rule removed, subject to locks. Active retention and enabled versioning cannot coexist. Uncommitted multipart uploads are not protected; lifecycle can change tier but not delete protected objects. PAR gives time-limited access, treat as bearer secret and scope carefully; public bucket is much broader. Replication is not the same as retention or independent backup.
 - Backup vs clone: backup is recoverable point-in-time data in managed Object Storage; clone is direct, independently usable disk copy. Volume group operations coordinate point-in-time copies across volumes; application-consistent data may require quiescing. For scheduled volume group backups use a custom policy, not Oracle predefined.
 - Oracle-defined public OCI backup schedules: Bronze monthly/12 months plus annual/5 years; Silver adds weekly/4 weeks; Gold adds daily/7 days. Predefined schedules incremental; custom schedules support full if required and cross-region copy. Don't substitute Cloud@Customer documentation.
 - Block performance: Lower Cost 0 VPU/GB (large sequential I/O, price-conscious); Balanced 10 default; Higher 20; Ultra High 30+ (check attachment and shape). Capacity, IOPS, size and throughput are different bottlenecks. Lower Cost is a *recommendation* for certain sequential workloads, not universally highest throughput.
@@ -91,9 +91,9 @@ Scope: IAM, network, compute and storage, secure/scalable/cost-aware architectur
 | Multiple disks at one recovery point | Volume group backup or clone; crash consistency does not guarantee application consistency. Check current member count and total capacity. |
 | Regional DR | Asynchronous replication plus activation of a destination replica; retain historical backups independently. Activate a replica group together for its coordinated point. |
 | Changing I/O needs | Performance-based autotuning reacts to observed I/O within configured bounds; detached autotuning responds to attachment state. |
-| Linux validation (supplemental) | `df -h /mount` reports filesystem capacity/use; `du -sh /path` reports a directory tree's allocated disk use. `df -i` checks inode usage. An unlinked file held open can continue consuming capacity; `lsof +L1` can locate unlinked open files. |
+| Linux validation (supplemental) | The df utility reports filesystem capacity and usage; du estimates a directory tree's allocated disk use. The inode-reporting mode of df measures inode usage. An unlinked file held open can continue consuming capacity; open-file inspection can identify such files. |
 
-Use [Volume Intensive](volume-intensive.md) for source-linked questions, including optional Linux troubleshooting. Review official sources before relying on exact limits and not as proof of official exam weighting.
+Use Volume Intensive (volume-intensive.md) for questions with descriptive source citations, including optional Linux troubleshooting. Do not rely on uncertain exact limits or treat this study material as proof of official exam weighting.
 
 ## Architecture synthesis
 

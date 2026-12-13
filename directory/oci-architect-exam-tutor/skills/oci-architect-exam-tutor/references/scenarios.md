@@ -70,14 +70,14 @@ Key: B,D. B isolates supported OCI service traffic; D handles external egress wi
 
 ### S08 — Return path (Choose TWO)
 Two private VCNs connect via a DRG. Forward route exists. Destination subnet has only stateless ingress TCP 443. The source outbound rule is stateful; destination cannot respond. What must be verified?
-A. A PAR URL
+A. A pre-authenticated request
 B. Return route from destination to source
 C. Destination stateless egress rule permitting response traffic
 D. A public IP for every host
 Key: B,C. Routing and stateless reply permission are distinct. D/A do not enable this private TCP flow.
 
 ### S09 — Longest prefix (Choose ONE)
-A private subnet route table has 0.0.0.0/0 → NAT and 10.40.0.0/16 → DRG. The VM connects to 10.40.1.5. Which route is selected?
+A private subnet route table has a default route to NAT and a more specific private network prefix of length 16 to a DRG. The VM connects to a destination matching both entries. Which route is selected?
 A. Service gateway
 B. NAT because it is default
 C. Both simultaneously
@@ -122,7 +122,7 @@ A. Load Balancer HTTP routing policy
 B. Network Load Balancer flow hashing
 C. DNS geolocation
 D. NAT
-Key: A. B does not parse HTTP path; D outbound translation; C DNS has no URL path.
+Key: A. B does not parse HTTP path; D outbound translation; C DNS has no HTTP request path.
 
 ### S15 — DNS across networks (Choose TWO)
 An OCI resolver in VCN A must query private records served in VCN B. Assuming routing and rules are set, what endpoints are needed?
@@ -228,7 +228,7 @@ A. Object-specific expiring read PAR
 B. Give access to VCN
 C. Share admin API key
 D. Make bucket public
-Key: A. D/C too broad; B doesn't authorize object API access. Treat PAR URL as bearer credential.
+Key: A. D/C too broad; B doesn't authorize object API access. Treat the pre-authenticated request as a bearer credential.
 
 ### S28 — Backup and clones (Choose TWO)
 QA needs a separate usable point-in-time copy of a live database disk without the backup-and-restore workflow. Which statements are accurate?
@@ -279,12 +279,12 @@ D. Add bucket retention
 Key: A. C doesn't affect NFS packets; B not network; D unrelated.
 
 ### S34 — Filesystem terminology (Choose ONE)
-Client runs mount using remote endpoint 10.0.0.7:/shared and local path /mnt/team. What is /mnt/team?
+An NFS client accesses an exported shared directory through a mount target and exposes it in a local directory named team. What is that local directory?
 A. Export path
 B. Mount target
 C. Object namespace
 D. Mount point path
-Key: D. B is IP/network endpoint; A remote path /shared; C object storage.
+Key: D. B is the network endpoint; A is the remote shared directory; C object storage.
 
 ## Integrated design
 ### S35 — Private application (Choose THREE)

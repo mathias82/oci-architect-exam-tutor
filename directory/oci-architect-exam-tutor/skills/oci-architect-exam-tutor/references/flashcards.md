@@ -13,7 +13,7 @@ Ask the prompt first; reveal answer only after attempt. Tag by weakness and use 
 | F07 | How do Set, Unset, Zero differ? | Set caps quota; Unset removes constraint; Zero allows no new allocation of that quota resource. |
 | F08 | Budget vs compartment quota? | Budget alerts; quota limits allocation. |
 | F09 | Inspect vs read? | Inspect lists/limited metadata; read typically gives resource details. Check resource type. |
-| F10 | FastConnect routing protocol? | BGP; IPSec encrypts VPN. Private link is not automatically encrypted. |
+| F10 | FastConnect routing protocol? | BGP; IPSec encrypts VPN. Private connectivity is not automatically encrypted. |
 | F11 | Same-region private VCN connectivity? | LPG or shared DRG, nonoverlapping CIDRs and route/authorization. |
 | F12 | NAT vs Service Gateway? | NAT external outbound internet with replies; SGW supported Oracle services privately. |
 | F13 | What makes IGW public access possible? | Public IP, reachable public subnet, matching route and allow rules. |
@@ -49,7 +49,7 @@ Ask the prompt first; reveal answer only after attempt. Tag by weakness and use 
 | F43 | Same-key upload to versioned bucket? | New current version; prior version remains. |
 | F44 | Retention and enabled versioning simultaneously? | No; retention can be used with suspended versioning subject to restrictions. |
 | F45 | Are unfinished multipart uploads protected by retention? | No, uncommitted parts can be removed. |
-| F46 | Temporary third-party object access without IAM user? | Scoped expiring PAR URL. |
+| F46 | Temporary third-party object access without IAM user? | Scoped expiring PAR access. |
 | F47 | Confidential computing protects which phase? | Data in use. |
 | F48 | RPO vs RTO? | Data-loss window vs time to recover. |
 | F49 | Cloud Guard vs Security Zones? | Detect/respond vs enforce preventive constraints. |

@@ -143,14 +143,14 @@ Official setup guides: [GitHub Copilot Agent Skills](https://docs.github.com/en/
 
 ## Maintaining the shared package
 
-The root `SKILL.md` and `references/` are the source of truth, retained for existing installations and generic Agent Skills clients. The `.claude/skills/oci-architect-exam-tutor/` package is a self-contained generated mirror for both Copilot and Claude. The `skills/oci-architect-exam-tutor/` mirror is for skills CLI, GitHub CLI and the repository-hosted Claude Code marketplace. The script also mirrors study content into `directory/oci-architect-exam-tutor/skills/oci-architect-exam-tutor/`, an isolated, script-free package intended for the Anthropic Directory submission. After editing the root skill/references, run:
+The root `SKILL.md` and `references/` are the source of truth, retained for existing installations and generic Agent Skills clients. The `.claude/skills/oci-architect-exam-tutor/` package is a self-contained generated mirror for both Copilot and Claude. The `skills/oci-architect-exam-tutor/` mirror is for skills CLI, GitHub CLI and the repository-hosted Claude Code marketplace. The Anthropic Directory edition at `directory/oci-architect-exam-tutor/` is maintained separately from the generated mirrors. It contains the same study concepts, question IDs and answer keys, but only bundled study text, descriptive source titles, and conceptual Linux examples. External citation URLs and shell examples remain in the general-purpose editions. After editing the root skill/references, run:
 
 ```sh
 python3 scripts/sync_skill.py
 python3 scripts/sync_skill.py --check
 ```
 
-Commit the updated source and all mirrors together. Bump the plugin version in `.claude-plugin/plugin.json` and the isolated directory plugin manifest when publishing a newer marketplace version. No Python or scripts are needed to use the skill itself.
+Commit updated source and generated mirrors together. When updating the Directory edition, editorially adapt the corresponding study files to keep it self-contained and run the check again. The check validates the directory file set, question IDs, answer keys and common prohibited text patterns; it is not Anthropic's official scanner. The two plugin manifests have independent versions; bump the applicable manifest when publishing a newer edition. No Python or scripts are needed to use the skill itself.
 
 ## Files
 

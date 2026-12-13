@@ -1,6 +1,6 @@
 # Advanced mixed OCI architecture practice — exam-oriented original scenarios
 
-40 independently authored scenarios inspired by publicly documented OCI Architect Associate 2026 (1Z0-1072-26) study objectives, common architecture decisions and publicly documented feature constraints. These are not actual certification items or question dumps. No claim is made that their difficulty or weighting exactly matches the official exam. See the [official learning path](https://learn.oracle.com/ols/learning-path/become-an-oci-architect-associate/163512/162234). Use unique variants for unseen mocks. Store each final answer mapping before presenting the question; show the stem and options only, and do not reveal the title/domain if it would hint at the solution. After the learner responds, explain all options individually in English. Recheck service details before scoring.
+40 independently authored scenarios inspired by publicly documented OCI Architect Associate 2026 (1Z0-1072-26) study objectives, common architecture decisions and publicly documented feature constraints. These are not actual certification items or question dumps. No claim is made that their difficulty or weighting exactly matches the official exam. The study curriculum is Oracle MyLearn: Become an OCI Architect Associate. Use unique variants for unseen mocks. Store each final answer mapping before presenting the question; show the stem and options only, and do not reveal the title/domain if it would hint at the solution. After the learner responds, explain all options individually in English. Recheck service details before scoring.
 
 ## IAM
 
@@ -18,7 +18,7 @@ Key: D.
 - C — **Incorrect:** Moving the weaker statement does not cancel the broader grant.
 - D — **Correct:** Permissions are additive and inherited down the hierarchy; remove the granting path, not merely add a weaker grant.
 
-Sources: [iam](https://docs.oracle.com/en-us/iaas/Content/Identity/policieshow/Policy_Inheritance.htm); [policies](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm).
+Sources: Oracle documentation: Policy inheritance; Oracle documentation: How IAM policies work.
 
 ### X02 — Secretless data-job migration (Choose TWO)
 A batch application is moved from a developer's laptop onto OCI compute. It must read objects under its workload identity without distributing user API signing keys. Which TWO changes are required?
@@ -36,7 +36,7 @@ Key: B,C.
 - D — **Incorrect:** SSH keys authenticate OS logins, not OCI object API requests.
 - E — **Incorrect:** This exceeds the private-access requirement.
 
-Sources: [principal](https://docs.oracle.com/en-us/iaas/Content/Identity/callresources/callingservicesfrominstances.htm); [policies](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm).
+Sources: Oracle documentation: Calling services from instances; Oracle documentation: How IAM policies work.
 
 ### X03 — Credential rotation (Choose ONE)
 Two third-party services use the same IAM user's two active auth tokens. A third integration requires another token for that user. Which statement applies?
@@ -52,7 +52,7 @@ Key: C.
 - C — **Correct:** OCI limits each user to two auth tokens at a time.
 - D — **Incorrect:** Nonexpiration does not remove the quantity limit.
 
-Sources: [auth](https://docs.oracle.com/en-us/iaas/Content/Identity/access/working-with-auth-tokens.htm).
+Sources: Oracle documentation: Working with auth tokens.
 
 ### X04 — Custom domain regional failure (Choose ONE)
 An additional identity domain exists in region X. User permissions explicitly grant the requested resources in region Y, but the domain is not available there. Which change addresses the identity-domain issue without escalating privileges?
@@ -68,7 +68,7 @@ Key: D.
 - C — **Incorrect:** Bucket data replication is unrelated to identity domain availability.
 - D — **Correct:** The region must have the additional domain available; the existing resource authorization still applies.
 
-Sources: [domains](https://docs.oracle.com/en-us/iaas/Content/Identity/domains/to-manage-regions-for-domains.htm).
+Sources: Oracle documentation: Managing identity domain regions.
 
 ### X05 — Compartment boundary and policy scope (Choose ONE)
 An engineering group needs permissions for parent Dev and its child Dev/Test, but not sibling Finance. Which policy scope is the appropriate starting point?
@@ -84,7 +84,7 @@ Key: A.
 - C — **Incorrect:** A child scope does not grant actions in its parent.
 - D — **Incorrect:** A policy name does not alter its target scope.
 
-Sources: [iam](https://docs.oracle.com/en-us/iaas/Content/Identity/policieshow/Policy_Inheritance.htm); [policies](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm).
+Sources: Oracle documentation: Policy inheritance; Oracle documentation: How IAM policies work.
 
 ### X06 — Backup administration separation (Choose ONE)
 A platform team needs to administer volume backup policies and backups without authority to launch arbitrary Compute instances. Which approach follows least privilege?
@@ -100,7 +100,7 @@ Key: B.
 - C — **Incorrect:** Instance management is not a substitute for all relevant volume backup operations.
 - D — **Incorrect:** Managed Block Volume backup administration uses its service resource permissions.
 
-Sources: [templates](https://docs.oracle.com/en-us/iaas/Content/Identity/policiescommon/commonpolicies.htm); [policies](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm).
+Sources: Oracle documentation: Common IAM policies; Oracle documentation: How IAM policies work.
 
 ## Networking
 
@@ -120,7 +120,7 @@ Key: A,D.
 - D — **Correct:** It provides a private path to supported service endpoints.
 - E — **Incorrect:** Lifecycle controls object management, not subnet routing.
 
-Sources: [nats](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/NATgateway.htm); [sg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/servicegateway.htm); [routing](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenarios.htm).
+Sources: Oracle documentation: NAT gateway; Oracle documentation: Service gateway; Oracle documentation: VCN routing scenarios.
 
 ### X08 — Unexpected connection failure (Choose ONE)
 An engineer adds an ingress rule permitting client TCP packets to a service using stateless mode. Routing works both directions, but the request receives no reply because no rule permits the reply. Which security rule is needed?
@@ -136,7 +136,7 @@ Key: A.
 - C — **Incorrect:** Duplicate ingress does not authorize the opposite direction.
 - D — **Incorrect:** The reply's source port is the server port; its destination is the client's source port.
 
-Sources: [security](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm).
+Sources: Oracle documentation: Security rules.
 
 ### X09 — Network reachability vs authorization (Choose TWO)
 A VCN subnet has a correct route through a DRG to another VCN, but a newly deployed VM's service is unreachable. A route inspection confirms destination routing both ways. Which TWO other gates should be investigated?
@@ -154,7 +154,7 @@ Key: A,C.
 - D — **Incorrect:** Names do not control transport reachability.
 - E — **Incorrect:** Bucket access is not a gate for this VM-to-VM connection.
 
-Sources: [security](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm); [drg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/drg-create-attachment.htm).
+Sources: Oracle documentation: Security rules; Oracle documentation: Creating DRG attachments.
 
 ### X10 — Shared DRG identity and routing (Choose ONE)
 Three nonoverlapping VCNs in one region need centralized private routing. A fourth independent DRG is proposed for each additional VCN attachment. Which fact supports a simpler design?
@@ -170,7 +170,7 @@ Key: C.
 - C — **Correct:** A shared DRG supports central routing using appropriate route tables and security rules.
 - D — **Incorrect:** The documented attachment cardinality is the opposite.
 
-Sources: [drg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/drg-create-attachment.htm); [local](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenario_d.htm).
+Sources: Oracle documentation: Creating DRG attachments; Oracle documentation: Local VCN peering.
 
 ### X11 — Isolated spokes and on-premises hub (Choose ONE)
 Two VCNs must both reach an on-premises network over a shared DRG, but must not gain spoke-to-spoke connectivity by default. Which approach addresses the isolation requirement?
@@ -186,10 +186,10 @@ Key: A.
 - C — **Incorrect:** Default DRG policies may allow routing between attachments.
 - D — **Incorrect:** Bucket access does not enforce network segmentation.
 
-Sources: [remote](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenario_f.htm); [drg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/drg-create-attachment.htm).
+Sources: Oracle documentation: Remote VCN peering; Oracle documentation: Creating DRG attachments.
 
 ### X12 — Routing collision (Choose ONE)
-Two application networks in separate VCNs both use 10.20.0.0/16. A design proposes ordinary direct VCN peering to route traffic between identically addressed subnets. Which action best addresses the problem?
+Two application networks in separate VCNs both use the same private network prefix of length 16. A design proposes ordinary direct VCN peering to route traffic between identically addressed subnets. Which action best addresses the problem?
 A. Add the same destination prefix twice with different names.
 B. Use nonoverlapping addressing for ordinary peering, or separately design a supported translation architecture if renumbering is impossible.
 C. Change the security list from stateful to stateless.
@@ -202,7 +202,7 @@ Key: B.
 - C — **Incorrect:** Packet filter mode does not resolve address overlap.
 - D — **Incorrect:** A DRG alone does not solve overlapping address spaces.
 
-Sources: [local](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenario_d.htm); [remote](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenario_f.htm).
+Sources: Oracle documentation: Local VCN peering; Oracle documentation: Remote VCN peering.
 
 ### X13 — Regional topology review (Choose ONE)
 A platform owner wants a map showing the region's deployed VCNs and their connectivity relationships before reviewing a change. Which service best fits the initial task?
@@ -218,7 +218,7 @@ Key: B.
 - C — **Incorrect:** Flow records show observed traffic, not the requested topology map.
 - D — **Incorrect:** Packet mirroring is for traffic inspection, rather than topology mapping.
 
-Sources: [visual](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/view-network-topology-map.htm).
+Sources: Oracle documentation: Network Visualizer topology.
 
 ### X14 — Packet mirror versus records (Choose TWO)
 A team first needs records of accepted and rejected VNIC traffic, then a separate mechanism to inspect selected mirrored packets. Which TWO services satisfy the respective purposes?
@@ -236,7 +236,7 @@ Key: D,E.
 - D — **Correct:** VTAP sends copies of matching network traffic to a chosen target.
 - E — **Correct:** Flow logs capture network flow information.
 
-Sources: [flows](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/vcn-flow-logs.htm); [vtap](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/vtap.htm).
+Sources: Oracle documentation: VCN flow logs; Oracle documentation: Virtual Test Access Point.
 
 ### X15 — Inactive packet mirror (Choose ONE)
 An operator creates a VTAP, specifies an appropriate source, capture filter and supported target, but no traffic is mirrored. The resource is still displayed as STOPPED. What is the first corrective step?
@@ -252,7 +252,7 @@ Key: A.
 - C — **Incorrect:** A backup schedule has no role in mirrored packet selection.
 - D — **Incorrect:** Object Storage is not the VTAP packet target in this workflow.
 
-Sources: [vtap](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/vtap.htm).
+Sources: Oracle documentation: Virtual Test Access Point.
 
 ### X16 — VTAP location scope (Choose ONE)
 A security design places the VTAP source VNIC in VCN-A and the target in VCN-B, connected by peering. Which redesign follows the documented VTAP requirement?
@@ -268,10 +268,10 @@ Key: C.
 - C — **Correct:** Same-VCN scope is required; compartment/subnet equality is not.
 - D — **Incorrect:** Compartment placement is not the VCN relationship.
 
-Sources: [vtap](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/vtap.htm).
+Sources: Oracle documentation: Virtual Test Access Point.
 
 ### X17 — Layer-7 routing requirements (Choose ONE)
-A public HTTPS endpoint must distribute `/api` and `/images` requests to separate private backend sets using HTTP path rules. Which service is designed for this requirement?
+A public HTTPS endpoint must distribute API and image requests to separate private backend sets using HTTP path rules. Which service is designed for this requirement?
 A. OCI Load Balancer configured with the required HTTP routing rules.
 B. VCN route table.
 C. NAT gateway.
@@ -280,11 +280,11 @@ D. Network Load Balancer configured only for TCP flow distribution.
 Key: A.
 
 - A — **Correct:** Application-aware routing can select backends using the HTTP request path.
-- B — **Incorrect:** IP-prefix routing does not select a backend by URL path.
+- B — **Incorrect:** IP-prefix routing does not select a backend by HTTP request path.
 - C — **Incorrect:** It handles egress translation, not HTTP backend routing.
-- D — **Incorrect:** Transport-level flow balancing does not parse URL paths.
+- D — **Incorrect:** Transport-level flow balancing does not parse HTTP request paths.
 
-Sources: [lb](https://docs.oracle.com/en-us/iaas/Content/Balance/Concepts/balanceoverview.htm); [nlb](https://docs.oracle.com/en-us/iaas/Content/NetworkLoadBalancer/overview.htm); [lbrouting](https://docs.oracle.com/en-us/iaas/Content/Balance/Tasks/path-route-set_management.htm).
+Sources: Oracle documentation: Load Balancer overview; Oracle documentation: Network Load Balancer overview; Oracle documentation: Load Balancer routing policies.
 
 ### X18 — Cross-region private connectivity (Choose TWO)
 An application in one region must communicate privately with a nonoverlapping VCN in a second region. Which TWO components form the OCI remote peering architecture?
@@ -302,7 +302,7 @@ Key: C,E.
 - D — **Incorrect:** Public addresses are not needed for this private path.
 - E — **Correct:** The peering relationship and routes provide the private path.
 
-Sources: [remote](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenario_f.htm); [routing](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenarios.htm).
+Sources: Oracle documentation: Remote VCN peering; Oracle documentation: VCN routing scenarios.
 
 ## Compute
 
@@ -320,7 +320,7 @@ Key: D.
 - C — **Incorrect:** A pool can have only one autoscaling configuration.
 - D — **Correct:** The policy models are mutually exclusive in a configuration.
 
-Sources: [autoscale](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/autoscalinginstancepools.htm).
+Sources: Oracle documentation: Autoscaling instance pools.
 
 ### X20 — Absolute scheduled size (Choose ONE)
 A pool currently contains 4 VMs. A scheduled scale event sets target pool size 10, followed by another event targeting 3. Assuming both succeed and no other actions occur, what sizes result?
@@ -336,7 +336,7 @@ Key: C.
 - C — **Correct:** Schedules specify resulting pool sizes, not capacity deltas.
 - D — **Incorrect:** Scheduled policies can change the number of pool members.
 
-Sources: [autoscale](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/autoscalinginstancepools.htm).
+Sources: Oracle documentation: Autoscaling instance pools.
 
 ### X21 — Scheduled stop versus scale in (Choose ONE)
 A nonproduction instance pool must shut down over the weekend and restart with the same instance state instead of replacing instances. Which scheduled action design fits?
@@ -352,7 +352,7 @@ Key: D.
 - C — **Incorrect:** Scale-in terminates instances, not just their runtime operation.
 - D — **Correct:** Scheduled stopping retains the instances' state; scale-in removes instances.
 
-Sources: [autoscale](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/autoscalinginstancepools.htm).
+Sources: Oracle documentation: Autoscaling instance pools.
 
 ### X22 — Monitoring-driven scaling diagnosis (Choose TWO)
 A CPU-metric autoscaling pool has load far below its CPU expansion threshold, but users experience a storage bottleneck. Which TWO conclusions are appropriate?
@@ -370,7 +370,7 @@ Key: A,D.
 - D — **Correct:** The chosen monitored metric must represent the limiting resource.
 - E — **Incorrect:** Cooldown regulates scaling timing, not resource performance.
 
-Sources: [autoscale](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/autoscalinginstancepools.htm); [block](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm).
+Sources: Oracle documentation: Autoscaling instance pools; Oracle documentation: Block Volume overview.
 
 ### X23 — Termination and data persistence (Choose TWO)
 A VM has local NVMe scratch space and a detachable data volume containing important files. It will be terminated. Which TWO preparations are appropriate?
@@ -388,7 +388,7 @@ Key: A,C.
 - D — **Incorrect:** IP allocation is independent of storage content.
 - E — **Incorrect:** Deleting a volume prevents retaining it for attachment.
 
-Sources: [terminate](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm); [block](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm).
+Sources: Oracle documentation: Terminating an instance; Oracle documentation: Block Volume overview.
 
 ## Object Storage
 
@@ -406,7 +406,7 @@ Key: B.
 - C — **Incorrect:** Access expiry does not enforce administrator-resistant object protection.
 - D — **Incorrect:** Public access is unrelated to immutable retention.
 
-Sources: [retention](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm).
+Sources: Oracle documentation: Using retention rules.
 
 ### X25 — Incomplete multipart transfer (Choose TWO)
 A retention-protected bucket contains completed objects and a failed multipart upload whose parts were never committed. Which TWO statements are correct?
@@ -424,7 +424,7 @@ Key: B,E.
 - D — **Incorrect:** The exception means otherwise.
 - E — **Correct:** Incomplete multipart uploads are a documented exception.
 
-Sources: [retention](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm); [multipart](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingmultipartuploads.htm).
+Sources: Oracle documentation: Using retention rules; Oracle documentation: Using multipart uploads.
 
 ### X26 — Partner write-only delivery (Choose ONE)
 A vendor needs to upload files only under a particular Object Storage prefix during a migration window, without an OCI user account. Which design is most narrowly scoped?
@@ -435,15 +435,15 @@ D. Enable public bucket read access.
 
 Key: A.
 
-- A — **Correct:** The URL grants scoped access for the intended action and time.
+- A — **Correct:** The request grants scoped access for the intended action and time.
 - B — **Incorrect:** The scope and permissions are broader than required.
 - C — **Incorrect:** Broad credential sharing exceeds least privilege.
 - D — **Incorrect:** Public read does not provide the requested write-only upload authorization.
 
-Sources: [par](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingpreauthenticatedrequests.htm); [buckets](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets.htm).
+Sources: Oracle documentation: Using pre-authenticated requests; Oracle documentation: Managing Object Storage buckets.
 
 ### X27 — PAR revocation (Choose ONE)
-A temporary access URL for a sensitive report has leaked, and access must be revoked before the scheduled expiry without making the bucket public. What should the owner do?
+A temporary pre-authenticated request for a sensitive report has leaked, and access must be revoked before the scheduled expiry without making the bucket public. What should the owner do?
 A. Rename the policy group while leaving the PAR active.
 B. Enable anonymous bucket access.
 C. Change only the creator's account password.
@@ -451,18 +451,18 @@ D. Delete the affected PAR and issue a new appropriately scoped request if valid
 
 Key: D.
 
-- A — **Incorrect:** Changing a group name alone does not necessarily revoke the URL.
+- A — **Incorrect:** Changing a group name alone does not necessarily revoke the request.
 - B — **Incorrect:** This widens access rather than revoking it.
 - C — **Incorrect:** The PAR is not bound to the creator's current sign-in credentials.
-- D — **Correct:** Removing that request revokes the URL's granted access.
+- D — **Correct:** Removing that request revokes the access it granted.
 
-Sources: [par](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingpreauthenticatedrequests.htm).
+Sources: Oracle documentation: Using pre-authenticated requests.
 
 ### X28 — Retention and lifecycle plan (Choose TWO)
 Financial archive objects must be preserved for a fixed period, but migration to a colder tier is allowed before that period ends. Which TWO statements apply?
 A. Versioning alone is equivalent to an enforceable retention rule.
 B. A lifecycle rule may transition protected objects to another eligible tier without deleting them.
-C. All cold tiers guarantee immediate download without restore.
+C. All cold tiers guarantee immediate retrieval without restore.
 D. A lifecycle expiration rule overrides an active retention period.
 E. Use a suitable time-bound retention rule to protect objects while their period applies.
 
@@ -474,7 +474,7 @@ Key: B,E.
 - D — **Incorrect:** Active retention prevents lifecycle deletion of protected objects.
 - E — **Correct:** The protection prevents prohibited modification or deletion.
 
-Sources: [retention](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm); [tiers](https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/understandingstoragetiers.htm).
+Sources: Oracle documentation: Using retention rules; Oracle documentation: Understanding Object Storage tiers.
 
 ### X29 — Two retrieval profiles (Choose ONE)
 A team stores audit files rarely read but requiring immediate retrieval, and legally retained records that can tolerate restoration before access. Which pairing best fits those requirements when cost is important?
@@ -490,7 +490,7 @@ Key: C.
 - C — **Correct:** The access requirements distinguish the respective tiers.
 - D — **Incorrect:** Archive retrieval behavior differs from online tiers.
 
-Sources: [tiers](https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/understandingstoragetiers.htm).
+Sources: Oracle documentation: Understanding Object Storage tiers.
 
 ## File Storage
 
@@ -510,7 +510,7 @@ Key: B,D.
 - D — **Correct:** Being able to administer the OCI resource does not guarantee access to its files.
 - E — **Incorrect:** Control-plane grants do not automatically override data-plane NFS authorization.
 
-Sources: [fss](https://docs.oracle.com/en-us/iaas/Content/File/Concepts/securitylayers.htm); [exports](https://docs.oracle.com/en-us/iaas/Content/File/Tasks/exportoptions.htm).
+Sources: Oracle documentation: File Storage security layers; Oracle documentation: NFS export options.
 
 ### X31 — Traditional UNIX vs Kerberos (Choose ONE)
 A security review uses NFSv3 UNIX authentication without Kerberos and wants an explicit inventory of the applicable controls: OCI resource administration, network access, export restrictions, and file permission checks. Which design describes those layers correctly?
@@ -526,7 +526,7 @@ Key: B.
 - C — **Incorrect:** Control-plane permission does not replace NFS authorization.
 - D — **Incorrect:** These are not the four controls specified for NFS access.
 
-Sources: [fss](https://docs.oracle.com/en-us/iaas/Content/File/Concepts/securitylayers.htm).
+Sources: Oracle documentation: File Storage security layers.
 
 ### X32 — Read-only client restriction (Choose ONE)
 Two clients use one file system; one must have export-level read-only access while the other requires read/write. They use distinguishable nonoverlapping client addresses. Which control is most precise?
@@ -542,7 +542,7 @@ Key: D.
 - C — **Incorrect:** Egress routing does not enforce read-only file access.
 - D — **Correct:** Export options can enforce access separately for matching clients.
 
-Sources: [exports](https://docs.oracle.com/en-us/iaas/Content/File/Tasks/exportoptions.htm); [fss](https://docs.oracle.com/en-us/iaas/Content/File/Concepts/securitylayers.htm).
+Sources: Oracle documentation: NFS export options; Oracle documentation: File Storage security layers.
 
 ## Volume
 
@@ -560,7 +560,7 @@ Key: A.
 - C — **Incorrect:** Direct clones are restricted to the source AD.
 - D — **Incorrect:** Access mode changes do not create a copy.
 
-Sources: [backups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm); [clone](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/cloningavolume.htm).
+Sources: Oracle documentation: Block volume backups; Oracle documentation: Cloning a volume.
 
 ### X34 — Synchronized database recovery (Choose TWO)
 A system stores operating system data on a boot volume, control data on one block volume, and transaction logs on another. Restoring datasets from different backup times can break recovery. Which TWO actions address this?
@@ -578,7 +578,7 @@ Key: B,D.
 - D — **Correct:** Group snapshots coordinate storage points but crash consistency alone does not ensure every application guarantee.
 - E — **Incorrect:** Equal performance settings provide no consistency guarantee.
 
-Sources: [groups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm); [grouppolicies](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Scheduled_Backups.htm).
+Sources: Oracle documentation: Volume groups; Oracle documentation: Scheduled volume group backups.
 
 ### X35 — Scheduled policy migration (Choose ONE)
 An administrator wants a custom retention frequency for all group members and additional recovery copies in a secondary region. Which solution addresses these requirements?
@@ -594,7 +594,7 @@ Key: B.
 - C — **Incorrect:** Capacity expansion does not define data protection schedules.
 - D — **Incorrect:** Oracle-defined schedules are not directly configurable in this manner.
 
-Sources: [grouppolicies](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Scheduled_Backups.htm); [bpol](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/schedulingvolumebackups.htm).
+Sources: Oracle documentation: Scheduled volume group backups; Oracle documentation: Scheduling volume backups.
 
 ### X36 — Replica consistency and DR (Choose ONE)
 A volume group is replicated toward a secondary region. During a DR test, a junior engineer proposes activating each member separately at arbitrary times. What should the architect require instead?
@@ -610,7 +610,7 @@ Key: C.
 - C — **Correct:** Group activation preserves the group's coordinated synchronization point.
 - D — **Incorrect:** Performance selection does not coordinate replica recovery.
 
-Sources: [activate](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-activate-replica-bv-volume-group.htm); [groups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm).
+Sources: Oracle documentation: Activating a volume group replica; Oracle documentation: Volume groups.
 
 ### X37 — Encryption separation (Choose TWO)
 A supported VM has object storage access and an attached volume. Compliance requires confidentiality of the disk data while stored and while crossing the instance-volume connection. Which TWO facts matter?
@@ -628,12 +628,12 @@ Key: D,E.
 - D — **Correct:** Encryption in transit is a separate property with support constraints.
 - E — **Correct:** At-rest encryption addresses persisted disk data.
 
-Sources: [encryption](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/enable-intransit-encryption.htm); [block](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm).
+Sources: Oracle documentation: In-transit encryption; Oracle documentation: Block Volume overview.
 
 ### X38 — Capacity versus performance change (Choose TWO)
 On a data disk, the user sees insufficient space from the guest filesystem and low I/O throughput. The architect proposes modifying only VPUs/GB. Which TWO actions better distinguish the problems?
 A. Assess and increase provisioned capacity plus applicable guest filesystem layers where sufficient space is needed.
-B. Use a pre-authenticated Object Storage URL to grow a disk.
+B. Use a pre-authenticated Object Storage request to grow a disk.
 C. Review volume/compute/attachment performance limits and select suitable performance or autotuning settings.
 D. Change the volume group's backup frequency to increase live disk throughput.
 E. Assume higher VPUs automatically double filesystem capacity.
@@ -646,7 +646,7 @@ Key: A,C.
 - D — **Incorrect:** Backup scheduling is not direct performance provisioning.
 - E — **Incorrect:** Performance settings do not extend partitions or filesystems.
 
-Sources: [resize](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm); [tune](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/perf-based.htm).
+Sources: Oracle documentation: Online resizing of block and boot volumes; Oracle documentation: Performance-based autotuning.
 
 ## Integrated
 
@@ -666,7 +666,7 @@ Key: B,D.
 - D — **Correct:** The private network path establishes reachability.
 - E — **Incorrect:** This defeats the private data requirement.
 
-Sources: [sg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/servicegateway.htm); [principal](https://docs.oracle.com/en-us/iaas/Content/Identity/callresources/callingservicesfrominstances.htm); [policies](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm).
+Sources: Oracle documentation: Service gateway; Oracle documentation: Calling services from instances; Oracle documentation: How IAM policies work.
 
 ### X40 — Diagnosing three unrelated failures (Choose THREE)
 After migrating a VM, an app cannot call its private artifact bucket, a downstream service receives no response to stateless-filtered traffic, and the data volume is nearly full. Which THREE checks correspond directly to the distinct reported symptoms?
@@ -686,5 +686,5 @@ Key: A,B,C.
 - E — **Incorrect:** Resource names do not perform the required service, routing or storage changes.
 - F — **Incorrect:** A load balancer does not directly solve these authorization, reply-filtering and capacity issues.
 
-Sources: [principal](https://docs.oracle.com/en-us/iaas/Content/Identity/callresources/callingservicesfrominstances.htm); [security](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm); [resize](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm).
+Sources: Oracle documentation: Calling services from instances; Oracle documentation: Security rules; Oracle documentation: Online resizing of block and boot volumes.
 

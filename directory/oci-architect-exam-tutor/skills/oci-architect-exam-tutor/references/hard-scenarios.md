@@ -20,7 +20,7 @@ D. Replace Engineering manage with Dev manage; retain the existing Prod read sta
 - **C — Incorrect:** Policy attachment does not make a narrower permission override the inherited grant.
 - **D — Correct:** The inherited parent grant must be narrowed; the explicit Prod read is preserved.
 
-**Sources:** [Oracle: iam](https://docs.oracle.com/en-us/iaas/Content/Identity/policieshow/Policy_Inheritance.htm) · [Oracle: policy](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
+**Sources:** Oracle documentation: Policy inheritance · Oracle documentation: How IAM policies work
 
 ---
 
@@ -42,7 +42,7 @@ D. Grant the dynamic group the required list/read permissions in Data.
 - **C — Incorrect:** Attachment location does not expand the statement target.
 - **D — Correct:** Target-resource authorization must cover Data.
 
-**Sources:** [Oracle: principal](https://docs.oracle.com/en-us/iaas/Content/Identity/callresources/callingservicesfrominstances.htm) · [Oracle: policy](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
+**Sources:** Oracle documentation: Calling services from instances · Oracle documentation: How IAM policies work
 
 ---
 
@@ -66,7 +66,7 @@ E. API signing keys are interchangeable with auth tokens for non-signing clients
 - **D — Incorrect:** They do not have a built-in expiry.
 - **E — Incorrect:** Signed requests use a different authentication mechanism.
 
-**Sources:** [Oracle: auth](https://docs.oracle.com/en-us/iaas/Content/Identity/access/working-with-auth-tokens.htm)
+**Sources:** Oracle documentation: Working with auth tokens
 
 ---
 
@@ -88,7 +88,7 @@ D. Replicate only the default domain to region B.
 - **C — Incorrect:** A separately created domain does not replicate the original identities.
 - **D — Incorrect:** That does not make the specified custom identity domain available.
 
-**Sources:** [Oracle: domain](https://docs.oracle.com/en-us/iaas/Content/Identity/domains/to-manage-regions-for-domains.htm)
+**Sources:** Oracle documentation: Managing identity domain regions
 
 ---
 
@@ -110,7 +110,7 @@ D. Grant manage instance-family and inspect volume-family within the target comp
 - **C — Correct:** Service-specific rights support the backup job without broad instance management.
 - **D — Incorrect:** This permits instance management and lacks relevant backup management.
 
-**Sources:** [Oracle: tmpl](https://docs.oracle.com/en-us/iaas/Content/Identity/policiescommon/commonpolicies.htm) · [Oracle: policy](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
+**Sources:** Oracle documentation: Common IAM policies · Oracle documentation: How IAM policies work
 
 ---
 
@@ -118,12 +118,12 @@ D. Grant manage instance-family and inspect volume-family within the target comp
 
 **Domain:** Networking | **Select 1**
 
-A subnet has 0.0.0.0/0→NAT, 172.16.0.0/12→DRG, and 172.20.0.0/16→a supported peering next hop. Packet destination is 172.20.16.8. Assume all routes are valid and no intra-VCN local route applies. Which decision follows longest-prefix routing?
+A subnet has three routes: a default route to NAT, a private prefix of length 12 to a DRG, and a nested private prefix of length 16 to a supported peering next hop. The destination belongs to the nested prefix and matches all three routes. Assume all routes are valid and no intra-VCN local route applies. Which decision follows longest-prefix routing?
 
-A. Select 172.16.0.0/12 because the DRG has routing precedence.
+A. Select the length-12 prefix because the DRG has routing precedence.
 B. Use both private routes as equal-prefix multipath next hops.
-C. Select 172.20.0.0/16 and use its configured next hop.
-D. Select 0.0.0.0/0 because the destination is outside the subnet.
+C. Select the length-16 prefix and use its configured next hop.
+D. Select the default route because the destination is outside the subnet.
 
 **Answer:** C
 
@@ -132,7 +132,7 @@ D. Select 0.0.0.0/0 because the destination is outside the subnet.
 - **C — Correct:** The /16 is the most specific match.
 - **D — Incorrect:** The default is used only if no more specific appropriate route exists.
 
-**Sources:** [Oracle: route](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm)
+**Sources:** Oracle documentation: Managing route tables
 
 ---
 
@@ -140,12 +140,12 @@ D. Select 0.0.0.0/0 because the destination is outside the subnet.
 
 **Domain:** Networking | **Select 1**
 
-VCN-A (10.40.0.0/16) routes to VCN-B (172.20.0.0/16) through a DRG. Forward DRG routing and both security policies are confirmed. VCN-B's database subnet lacks a route back to A. Which fix is necessary?
+VCN-A and VCN-B have distinct, nonoverlapping length-16 prefixes. VCN-A routes to VCN-B through a DRG. Forward DRG routing and both security policies are confirmed. VCN-B's database subnet lacks a route back to A. Which fix is necessary?
 
-A. In A's application subnet, add the existing 172.20.0.0/16 route again.
+A. In A's application subnet, add the existing route for the VCN-B prefix again.
 B. In B's database subnet, add a default route toward NAT.
-C. In B's database subnet, route 172.20.0.0/16 toward the DRG.
-D. In B's database subnet, route 10.40.0.0/16 toward the DRG.
+C. In B's database subnet, route the VCN-B prefix toward the DRG.
+D. In B's database subnet, route the VCN-A prefix toward the DRG.
 
 **Answer:** D
 
@@ -154,7 +154,7 @@ D. In B's database subnet, route 10.40.0.0/16 toward the DRG.
 - **C — Incorrect:** This points at B's own network rather than the reply destination.
 - **D — Correct:** The destination of replies is the source VCN-A network.
 
-**Sources:** [Oracle: drg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/drg-create-attachment.htm) · [Oracle: local](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenario_d.htm) · [Oracle: route](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm)
+**Sources:** Oracle documentation: Creating DRG attachments · Oracle documentation: Local VCN peering · Oracle documentation: Managing route tables
 
 ---
 
@@ -178,7 +178,7 @@ E. Use packet security rules that permit only the intended service traffic.
 - **D — Incorrect:** This defeats the intended packet restriction.
 - **E — Correct:** Route presence is not equivalent to firewall authorization.
 
-**Sources:** [Oracle: drg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/drg-create-attachment.htm) · [Oracle: local](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenario_d.htm) · [Oracle: sec](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm)
+**Sources:** Oracle documentation: Creating DRG attachments · Oracle documentation: Local VCN peering · Oracle documentation: Security rules
 
 ---
 
@@ -200,7 +200,7 @@ D. Default route to NAT; Oracle service CIDR label to the service gateway.
 - **C — Incorrect:** The instance lacks a public address and the service path is not private.
 - **D — Correct:** The private service route is separate from general internet egress.
 
-**Sources:** [Oracle: nat](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/NATgateway.htm) · [Oracle: sg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/servicegateway.htm) · [Oracle: route](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm)
+**Sources:** Oracle documentation: NAT gateway · Oracle documentation: Service gateway · Oracle documentation: Managing route tables
 
 ---
 
@@ -222,7 +222,7 @@ D. TCP source 51000, destination 51000, destination CIDR matching the server.
 - **C — Correct:** Reply ports reverse the request's source and destination.
 - **D — Incorrect:** Both port mapping and reply destination are wrong.
 
-**Sources:** [Oracle: sec](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm)
+**Sources:** Oracle documentation: Security rules
 
 ---
 
@@ -244,7 +244,7 @@ D. The NSG's missing rule takes precedence over the security list.
 - **C — Incorrect:** Their allow rules are additive rather than an intersection.
 - **D — Incorrect:** An absent allow is not an explicit deny.
 
-**Sources:** [Oracle: sec](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm) · [Oracle: nsg](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/networksecuritygroups.htm)
+**Sources:** Oracle documentation: Security rules · Oracle documentation: Network security groups
 
 ---
 
@@ -266,7 +266,7 @@ D. Listening endpoints in both A and B; no forwarding endpoint in A.
 - **C — Incorrect:** This configures the opposite direction.
 - **D — Incorrect:** The forwarding resolver rule needs a forwarding endpoint.
 
-**Sources:** [Oracle: dns](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/dns-topic-resolver_endpoints.htm)
+**Sources:** Oracle documentation: DNS resolver endpoints
 
 ---
 
@@ -288,7 +288,7 @@ D. Load distribution steering using the weighted backend answer records.
 - **C — Correct:** It bases the choice on requester location.
 - **D — Incorrect:** Weights do not select according to the requested region.
 
-**Sources:** [Oracle: steer](https://docs.oracle.com/en-us/iaas/Content/TrafficManagement/Concepts/overview.htm)
+**Sources:** Oracle documentation: Traffic Management overview
 
 ---
 
@@ -310,7 +310,7 @@ D. Replace the reserved public address with an ephemeral address on Standby.
 - **C — Correct:** Its associated reserved public IP moves with it within the subnet.
 - **D — Incorrect:** This changes the public identity rather than preserving it.
 
-**Sources:** [Oracle: ip](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm) · [Oracle: secondary](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/private-ip-create.htm)
+**Sources:** Oracle documentation: Managing public IP addresses · Oracle documentation: Creating a private IP address
 
 ---
 
@@ -332,7 +332,7 @@ D. Use VCN Flow Logs with source and destination filters for the proposed flow.
 - **C — Incorrect:** The map is not the specified modeled connectivity decision.
 - **D — Incorrect:** Flow logs depend on observed activity.
 
-**Sources:** [Oracle: npa](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/path_analyzer.htm) · [Oracle: visual](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/view-network-topology-map.htm) · [Oracle: flows](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/vcn-flow-logs.htm) · [Oracle: vtap](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/vtap.htm)
+**Sources:** Oracle documentation: Network Path Analyzer · Oracle documentation: Network Visualizer topology · Oracle documentation: VCN flow logs · Oracle documentation: Virtual Test Access Point
 
 ---
 
@@ -356,7 +356,7 @@ E. Network Visualizer for raw packet-level data from a past connection.
 - **D — Correct:** VTAP mirrors matching actual packets to a target.
 - **E — Incorrect:** Network Visualizer maps deployed topology.
 
-**Sources:** [Oracle: flows](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/vcn-flow-logs.htm) · [Oracle: vtap](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/vtap.htm) · [Oracle: npa](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/path_analyzer.htm) · [Oracle: visual](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/view-network-topology-map.htm)
+**Sources:** Oracle documentation: VCN flow logs · Oracle documentation: Virtual Test Access Point · Oracle documentation: Network Path Analyzer · Oracle documentation: Network Visualizer topology
 
 ---
 
@@ -380,7 +380,7 @@ E. One upgraded DRG can attach multiple VCNs in that region.
 - **D — Incorrect:** Nonoverlap is needed to avoid ambiguous destinations.
 - **E — Correct:** A shared DRG is a supported local peering arrangement.
 
-**Sources:** [Oracle: drg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/drg-create-attachment.htm) · [Oracle: local](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/scenario_d.htm)
+**Sources:** Oracle documentation: Creating DRG attachments · Oracle documentation: Local VCN peering
 
 ---
 
@@ -404,7 +404,7 @@ E. Replace IPsec with an ordinary private circuit and assume IPsec encryption.
 - **D — Incorrect:** OCI Site-to-Site VPN has redundant tunnels.
 - **E — Incorrect:** Private connectivity alone is not proof of IPsec encryption.
 
-**Sources:** [Oracle: vpn](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/overviewIPsec.htm)
+**Sources:** Oracle documentation: Site-to-Site VPN overview
 
 ---
 
@@ -412,21 +412,21 @@ E. Replace IPsec with an ordinary private circuit and assume IPsec encryption.
 
 **Domain:** Networking | **Select 1**
 
-One HTTPS hostname must serve `/catalog` and `/payments` through distinct private backend sets. Both paths can be requested by the same client on one connection. Which design selects the backend by request path?
+One HTTPS hostname must serve catalog and payments request paths through distinct private backend sets. Both paths can be requested by the same client on one connection. Which design selects the backend by request path?
 
 A. Use Network Load Balancer connection hashing across the two backend sets.
-B. Use DNS weighted records to choose a distinct answer for each URL path.
+B. Use DNS weighted records to choose a distinct answer for each HTTP request path.
 C. Use OCI Load Balancer HTTP routing policies matching the request paths.
 D. Use source-IP-based balancing to choose the service for each HTTP path.
 
 **Answer:** C
 
-- **A — Incorrect:** Layer-4/3 forwarding does not parse URL paths.
+- **A — Incorrect:** Layer-4/3 forwarding does not parse HTTP request paths.
 - **B — Incorrect:** DNS resolves hostnames, not HTTP paths.
 - **C — Correct:** Layer-7 rules inspect the HTTP request.
 - **D — Incorrect:** The same requester address cannot distinguish these paths.
 
-**Sources:** [Oracle: lb](https://docs.oracle.com/en-us/iaas/Content/Balance/Tasks/path-route-set_management.htm) · [Oracle: nlb](https://docs.oracle.com/en-us/iaas/Content/NetworkLoadBalancer/overview.htm)
+**Sources:** Oracle documentation: Load Balancer routing policies · Oracle documentation: Network Load Balancer overview
 
 ---
 
@@ -448,7 +448,7 @@ D. Add multiple metric-based policies with different CPU thresholds in one confi
 - **C — Correct:** OCI does not mix the two types in a single configuration.
 - **D — Incorrect:** Metric-based mode supports one policy within its configuration.
 
-**Sources:** [Oracle: scale](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/autoscalinginstancepools.htm)
+**Sources:** Oracle documentation: Autoscaling instance pools
 
 ---
 
@@ -470,7 +470,7 @@ D. Target 10 because simultaneous requests use their arithmetic mean.
 - **C — Incorrect:** Policies specify absolute targets rather than summed changes.
 - **D — Incorrect:** The service does not average size targets.
 
-**Sources:** [Oracle: scale](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/autoscalinginstancepools.htm)
+**Sources:** Oracle documentation: Autoscaling instance pools
 
 ---
 
@@ -492,7 +492,7 @@ D. Scale out after the third observation despite its below-threshold value.
 - **C — Incorrect:** The documented evaluation needs three consecutive values.
 - **D — Incorrect:** The third does not qualify.
 
-**Sources:** [Oracle: scale](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/autoscalinginstancepools.htm)
+**Sources:** Oracle documentation: Autoscaling instance pools
 
 ---
 
@@ -514,7 +514,7 @@ D. Schedule stop and separate start lifecycle actions on the pool.
 - **C — Incorrect:** Scale-in terminates instances rather than merely stopping them.
 - **D — Correct:** Stop/start retain the pool's instances.
 
-**Sources:** [Oracle: scale](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/autoscalinginstancepools.htm)
+**Sources:** Oracle documentation: Autoscaling instance pools
 
 ---
 
@@ -538,7 +538,7 @@ E. Select deletion of the boot volume and plan to relaunch from it.
 - **D — Incorrect:** The local media would already be erased.
 - **E — Incorrect:** The retained system disk would no longer exist.
 
-**Sources:** [Oracle: terminate](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm) · [Oracle: boot](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/bootvolumebackups.htm) · [Oracle: vol](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm)
+**Sources:** Oracle documentation: Terminating an instance · Oracle documentation: Boot volume backups · Oracle documentation: Block Volume overview
 
 ---
 
@@ -560,7 +560,7 @@ D. Create a direct clone in AD-1 and attach in AD-2.
 - **C — Correct:** A backup can be restored into another AD in the region.
 - **D — Incorrect:** Normal attachment requires matching AD placement.
 
-**Sources:** [Oracle: clone](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/cloningavolume.htm) · [Oracle: backup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm) · [Oracle: vcreate](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/creatingavolume.htm)
+**Sources:** Oracle documentation: Cloning a volume · Oracle documentation: Block volume backups · Oracle documentation: Creating a volume
 
 ---
 
@@ -582,7 +582,7 @@ D. Use different destination compartments to permit concurrent attached-source c
 - **C — Incorrect:** Availability can precede completion of copying.
 - **D — Incorrect:** Destination compartment does not remove the source restriction.
 
-**Sources:** [Oracle: clone](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/cloningavolume.htm)
+**Sources:** Oracle documentation: Cloning a volume
 
 ---
 
@@ -604,7 +604,7 @@ D. Restore the retained Wednesday recovery point without replaying the older bac
 - **C — Incorrect:** A retained incremental backup is usable as a recovery point.
 - **D — Correct:** OCI handles the backup dependencies; deletion of older backups can affect retained backup size.
 
-**Sources:** [Oracle: backup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm)
+**Sources:** Oracle documentation: Block volume backups
 
 ---
 
@@ -626,7 +626,7 @@ D. Add the disk first and rely on whichever policy runs earliest.
 - **C — Incorrect:** This does not resolve the documented assignment conflict.
 - **D — Incorrect:** The design must resolve conflicting assignments instead of racing schedules.
 
-**Sources:** [Oracle: gcreate](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/create-volume-group.htm) · [Oracle: gpol](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Scheduled_Backups.htm)
+**Sources:** Oracle documentation: Creating a volume group · Oracle documentation: Scheduled volume group backups
 
 ---
 
@@ -650,7 +650,7 @@ E. Configure the applicable destination-region Vault key for the copy.
 - **D — Incorrect:** The policy-based copy retains the source backup's retention period.
 - **E — Correct:** The source key is not automatically copied as the destination key.
 
-**Sources:** [Oracle: bpol](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/schedulingvolumebackups.htm)
+**Sources:** Oracle documentation: Scheduling volume backups
 
 ---
 
@@ -672,7 +672,7 @@ D. The member count exceeds 32 because boot volumes count twice.
 - **C — Incorrect:** Boot volume capacity counts in the combined total.
 - **D — Incorrect:** Boot volumes are included as individual members.
 
-**Sources:** [Oracle: group](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm)
+**Sources:** Oracle documentation: Volume groups
 
 ---
 
@@ -694,7 +694,7 @@ D. A coordinated point that includes unflushed database memory.
 - **C — Incorrect:** OCI cannot guarantee that database-level transactions or buffered writes have been committed.
 - **D — Incorrect:** Block-level backup does not capture volatile application memory.
 
-**Sources:** [Oracle: group](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm) · [Oracle: gbackup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Volume_Group_Backups.htm)
+**Sources:** Oracle documentation: Volume groups · Oracle documentation: Volume group backups
 
 ---
 
@@ -716,7 +716,7 @@ D. Attach the destination group replica directly to replacement compute instance
 - **C — Incorrect:** A volume group contains usable volumes, not replica identifiers.
 - **D — Incorrect:** Replica objects must be activated before the resulting volumes can be attached.
 
-**Sources:** [Oracle: rep](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumereplication.htm) · [Oracle: gactivate](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-activate-replica-bv-volume-group.htm)
+**Sources:** Oracle documentation: Volume replication · Oracle documentation: Activating a volume group replica
 
 ---
 
@@ -740,7 +740,7 @@ E. Enable cross-region asynchronous replication for the volume.
 - **D — Incorrect:** Performance provisioning does not create historical recovery points.
 - **E — Correct:** Replication provides a recent remote recovery copy.
 
-**Sources:** [Oracle: rep](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumereplication.htm) · [Oracle: backup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm)
+**Sources:** Oracle documentation: Volume replication · Oracle documentation: Block volume backups
 
 ---
 
@@ -748,7 +748,7 @@ E. Enable cross-region asynchronous replication for the volume.
 
 **Domain:** Block Volume | **Select 1**
 
-A Linux VM has an attached block volume. OCI Console now shows twice its original size after an online resize, but `df -h` still reports the old filesystem capacity. No migration is desired. What is the next action?
+A Linux VM has an attached block volume. OCI Console now shows twice its original size after an online resize, but the df capacity report still reports the old filesystem capacity. No migration is desired. What is the next action?
 
 A. Detach and reattach the resized volume without changing its filesystem.
 B. Increase the volume's VPU level and refresh the filesystem statistics.
@@ -762,7 +762,7 @@ D. Rescan the mount table and remount the filesystem without growing it.
 - **C — Correct:** The guest must recognize the larger device and extend applicable guest storage layers.
 - **D — Incorrect:** Remounting alone does not increase filesystem size.
 
-**Sources:** [Oracle: resize](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm)
+**Sources:** Oracle documentation: Online resizing of block and boot volumes
 
 ---
 
@@ -784,7 +784,7 @@ D. Set default performance to 20 and enable detached volume autotuning only.
 - **C — Incorrect:** That does not provide the desired lower baseline.
 - **D — Incorrect:** Detached-volume optimization does not scale attached workload performance.
 
-**Sources:** [Oracle: perf](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm) · [Oracle: tune](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/perf-based.htm)
+**Sources:** Oracle documentation: Block volume performance · Oracle documentation: Performance-based autotuning
 
 ---
 
@@ -806,7 +806,7 @@ D. Detached volume autotuning, with the baseline restored after attachment.
 - **C — Incorrect:** Performance-based autotuning addresses changes in attached workload demand.
 - **D — Correct:** Detached-volume autotuning reduces performance when detached and restores configured performance on attachment.
 
-**Sources:** [Oracle: detach](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/detached-perf.htm) · [Oracle: tune](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/perf-based.htm)
+**Sources:** Oracle documentation: Detached volume performance autotuning · Oracle documentation: Performance-based autotuning
 
 ---
 
@@ -830,7 +830,7 @@ E. Use a separate standard read/write attachment on each instance.
 - **D — Correct:** Coordinating concurrent writers is necessary to avoid data corruption.
 - **E — Incorrect:** Standard non-shareable attachment is not the intended concurrent-writer configuration.
 
-**Sources:** [Oracle: vol](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm) · [Oracle: vcreate](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/creatingavolume.htm)
+**Sources:** Oracle documentation: Block Volume overview · Oracle documentation: Creating a volume
 
 ---
 
@@ -854,7 +854,7 @@ E. Create an ordinary volume clone directly in the other availability domain.
 - **D — Correct:** A regional backup can be used to restore a usable volume in the target AD.
 - **E — Incorrect:** The standard clone operation is limited to the source availability domain.
 
-**Sources:** [Oracle: vol](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm) · [Oracle: backup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm) · [Oracle: enc](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/enable-intransit-encryption.htm)
+**Sources:** Oracle documentation: Block Volume overview · Oracle documentation: Block volume backups · Oracle documentation: In-transit encryption
 
 ---
 
@@ -876,7 +876,7 @@ D. Restore the selected member volume's backup as an individual volume.
 - **C — Incorrect:** An entire-group restore is possible but unnecessary for the requested minimal recovery.
 - **D — Correct:** Group backups include member backups that can be restored individually.
 
-**Sources:** [Oracle: group](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm) · [Oracle: gbackup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Volume_Group_Backups.htm)
+**Sources:** Oracle documentation: Volume groups · Oracle documentation: Volume group backups
 
 ---
 
@@ -898,7 +898,7 @@ D. Keep the transition rule and enable Auto-Tiering on the same bucket.
 - **C — Incorrect:** Auto-Tiering is a Standard bucket capability for Standard and Infrequent Access.
 - **D — Incorrect:** The conflicting lifecycle transition must be removed before Auto-Tiering is used.
 
-**Sources:** [Oracle: tiers](https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/understandingstoragetiers.htm) · [Oracle: buckets](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets.htm)
+**Sources:** Oracle documentation: Understanding Object Storage tiers · Oracle documentation: Managing Object Storage buckets
 
 ---
 
@@ -922,7 +922,7 @@ E. Lifecycle deletion succeeds because it runs as an OCI service.
 - **D — Correct:** Lifecycle management cannot remove an object protected by an active retention rule.
 - **E — Incorrect:** Service execution does not bypass object retention protection.
 
-**Sources:** [Oracle: ret](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm) · [Oracle: buckets](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets.htm)
+**Sources:** Oracle documentation: Using retention rules · Oracle documentation: Managing Object Storage buckets
 
 ---
 
@@ -944,7 +944,7 @@ D. Retention can be configured on both source and replication destination.
 - **C — Incorrect:** A source bucket may have retention rules.
 - **D — Incorrect:** The destination restriction prevents using retention there during replication.
 
-**Sources:** [Oracle: ret](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm) · [Oracle: buckets](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets.htm)
+**Sources:** Oracle documentation: Using retention rules · Oracle documentation: Managing Object Storage buckets
 
 ---
 
@@ -966,7 +966,7 @@ D. Existing versions become inaccessible until versioning is enabled again.
 - **C — Incorrect:** Suspension neither automatically deletes existing versions nor continues normal enabled versioning.
 - **D — Incorrect:** Existing versions can still be accessed and managed as versions.
 
-**Sources:** [Oracle: buckets](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets.htm)
+**Sources:** Oracle documentation: Managing Object Storage buckets
 
 ---
 
@@ -974,7 +974,7 @@ D. Existing versions become inaccessible until versioning is enabled again.
 
 **Domain:** Object Storage | **Select 1**
 
-A partner received a pre-authenticated request URL valid for seven days. After two days, access must be revoked immediately without deleting the underlying objects or changing the bucket's visibility. What should the administrator do?
+A partner received a pre-authenticated request valid for seven days. After two days, access must be revoked immediately without deleting the underlying objects or changing the bucket's visibility. What should the administrator do?
 
 A. Change the expiration time of the existing request to today.
 B. Delete that pre-authenticated request from the bucket's request list.
@@ -984,11 +984,11 @@ D. Rotate an unrelated user's API signing key in the same compartment.
 **Answer:** B
 
 - **A — Incorrect:** An existing PAR cannot be edited; it can be deleted and recreated.
-- **B — Correct:** Deleting the PAR revokes access granted through its URL.
+- **B — Correct:** Deleting the PAR revokes access granted by that request.
 - **C — Incorrect:** A PAR can grant access to private buckets independently of public visibility.
 - **D — Incorrect:** Other users' API signing keys do not revoke this pre-authenticated request.
 
-**Sources:** [Oracle: par](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingpreauthenticatedrequests.htm)
+**Sources:** Oracle documentation: Using pre-authenticated requests
 
 ---
 
@@ -1010,7 +1010,7 @@ D. Archive, with Auto-Tiering enabled for immediate object restoration.
 - **C — Incorrect:** Archive introduces a restoration delay that conflicts with immediate access.
 - **D — Incorrect:** Auto-Tiering does not automatically restore archived objects on demand.
 
-**Sources:** [Oracle: tiers](https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/understandingstoragetiers.htm)
+**Sources:** Oracle documentation: Understanding Object Storage tiers
 
 ---
 
@@ -1032,7 +1032,7 @@ D. The mapped anonymous identity is subject to the file's UNIX permissions.
 - **C — Incorrect:** OCI IAM governs management-plane access, not POSIX file writes over NFS.
 - **D — Correct:** Root squash maps root to the anonymous identity; POSIX permissions still apply.
 
-**Sources:** [Oracle: fss](https://docs.oracle.com/en-us/iaas/Content/File/Concepts/securitylayers.htm) · [Oracle: export](https://docs.oracle.com/en-us/iaas/Content/File/Tasks/exportoptions.htm)
+**Sources:** Oracle documentation: File Storage security layers · Oracle documentation: NFS export options
 
 ---
 
@@ -1056,7 +1056,7 @@ E. Deny all NFS network traffic from Team B at the mount target.
 - **D — Incorrect:** IAM file-family permissions are not an NFS filesystem read/write ACL.
 - **E — Incorrect:** That would prevent both reads and writes, violating the read-only requirement.
 
-**Sources:** [Oracle: fss](https://docs.oracle.com/en-us/iaas/Content/File/Concepts/securitylayers.htm) · [Oracle: export](https://docs.oracle.com/en-us/iaas/Content/File/Tasks/exportoptions.htm)
+**Sources:** Oracle documentation: File Storage security layers · Oracle documentation: NFS export options
 
 ---
 
@@ -1078,7 +1078,7 @@ D. Add a management-plane IAM policy for the client's OCI compartment.
 - **C — Incorrect:** Both access modes still require connectivity to the mount target.
 - **D — Incorrect:** IAM permissions do not remove packet-level network restrictions.
 
-**Sources:** [Oracle: fss](https://docs.oracle.com/en-us/iaas/Content/File/Concepts/securitylayers.htm) · [Oracle: export](https://docs.oracle.com/en-us/iaas/Content/File/Tasks/exportoptions.htm) · [Oracle: nsg](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/networksecuritygroups.htm)
+**Sources:** Oracle documentation: File Storage security layers · Oracle documentation: NFS export options · Oracle documentation: Network security groups
 
 ---
 
@@ -1100,7 +1100,7 @@ D. Allow the developers to inspect instance-family in child compartment A.
 - **C — Correct:** The additional permission is scoped to A; inherited inspect access remains available in both.
 - **D — Incorrect:** Inspect permission does not provide the required management capability.
 
-**Sources:** [Oracle: iam](https://docs.oracle.com/en-us/iaas/Content/Identity/policieshow/Policy_Inheritance.htm) · [Oracle: policy](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
+**Sources:** Oracle documentation: Policy inheritance · Oracle documentation: How IAM policies work
 
 ---
 
@@ -1122,7 +1122,7 @@ D. Validate the dynamic group membership and its object write IAM policy.
 - **C — Incorrect:** The existing service route works; changing routing does not supply IAM authorization.
 - **D — Correct:** Network reachability is established; instance principal access requires identity membership and suitable IAM permissions.
 
-**Sources:** [Oracle: sg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/servicegateway.htm) · [Oracle: principal](https://docs.oracle.com/en-us/iaas/Content/Identity/callresources/callingservicesfrominstances.htm) · [Oracle: policy](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
+**Sources:** Oracle documentation: Service gateway · Oracle documentation: Calling services from instances · Oracle documentation: How IAM policies work
 
 ---
 
@@ -1148,7 +1148,7 @@ F. Reuse the primary VCN's service gateway as the DR subnet's next hop.
 - **E — Correct:** The new compute identities need permissions on their target bucket; route access alone is insufficient.
 - **F — Incorrect:** A gateway is associated with its own VCN, not an arbitrary remote VCN.
 
-**Sources:** [Oracle: rep](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumereplication.htm) · [Oracle: gactivate](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-activate-replica-bv-volume-group.htm) · [Oracle: sg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/servicegateway.htm) · [Oracle: policy](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
+**Sources:** Oracle documentation: Volume replication · Oracle documentation: Activating a volume group replica · Oracle documentation: Service gateway · Oracle documentation: How IAM policies work
 
 ---
 
@@ -1170,7 +1170,7 @@ D. Activate the current replica in the secondary region and attach its volumes.
 - **C — Incorrect:** A new backup provides independent volumes but captures the already-corrupted state.
 - **D — Incorrect:** Activation gives an independent copy, but it includes the replicated corruption.
 
-**Sources:** [Oracle: group](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm) · [Oracle: gbackup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Volume_Group_Backups.htm) · [Oracle: rep](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumereplication.htm)
+**Sources:** Oracle documentation: Volume groups · Oracle documentation: Volume group backups · Oracle documentation: Volume replication
 
 ---
 
@@ -1192,7 +1192,7 @@ D. Allow frontend stateless egress from TCP 443 to backend destination 52000.
 - **C — Incorrect:** Both directions of routing are already correct; the missing control is egress.
 - **D — Incorrect:** The frontend originates requests from the ephemeral port, not port 443.
 
-**Sources:** [Oracle: drg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/drg-create-attachment.htm) · [Oracle: sec](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm)
+**Sources:** Oracle documentation: Creating DRG attachments · Oracle documentation: Security rules
 
 ---
 
@@ -1202,7 +1202,7 @@ D. Allow frontend stateless egress from TCP 443 to backend destination 52000.
 
 A private Linux workload writes an audit export every night to Object Storage. For new exports, each file is over 1 MiB, rarely read after the first week, but must be immediately readable for one year. Deletion or overwrite must be blocked for the retention period. An existing lifecycle rule transitions exports to Archive. Choose TWO changes.
 
-A. Retain Archive transitions and use a pre-authenticated URL for instantaneous reads.
+A. Retain Archive transitions and use a pre-authenticated request for instantaneous reads.
 B. Replace retention with a lifecycle expiration rule set to one year.
 C. Enable versioning while keeping the existing Archive transition unchanged.
 D. Replace Archive transition with an eligible Infrequent Access transition.
@@ -1216,7 +1216,7 @@ E. Configure a time-bound retention rule covering the required protection period
 - **D — Correct:** Infrequent Access permits immediate reads and suits infrequent retrieval. Lifecycle storage-tier changes are permitted on retention-protected objects.
 - **E — Correct:** Retention prevents protected objects from being overwritten or deleted.
 
-**Sources:** [Oracle: ret](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm) · [Oracle: tiers](https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/understandingstoragetiers.htm)
+**Sources:** Oracle documentation: Using retention rules · Oracle documentation: Understanding Object Storage tiers
 
 ---
 
@@ -1238,7 +1238,7 @@ D. Move the existing manage-object policy from Dev to the Prod compartment.
 - **C — Incorrect:** Inspect permits metadata listing but does not provide the required object-content retrieval.
 - **D — Incorrect:** This would unnecessarily grant write or other manage permissions in Prod.
 
-**Sources:** [Oracle: principal](https://docs.oracle.com/en-us/iaas/Content/Identity/callresources/callingservicesfrominstances.htm) · [Oracle: policy](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm) · [Oracle: sg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/servicegateway.htm)
+**Sources:** Oracle documentation: Calling services from instances · Oracle documentation: How IAM policies work · Oracle documentation: Service gateway
 
 ---
 
@@ -1248,7 +1248,7 @@ D. Move the existing manage-object policy from Dev to the Prod compartment.
 
 An application has two HTTPS paths that require separate backend pools. Internet clients must reach only a public entry point; backend VMs have private addresses and must accept service traffic only from the entry point. Choose TWO design choices.
 
-A. Use a public Network Load Balancer to select different backend sets by URL path.
+A. Use a public Network Load Balancer to select different backend sets by HTTP request path.
 B. Use weighted DNS responses to choose backend sets based on request path.
 C. Permit backend application ingress from the load balancer's NSG on the service port.
 D. Use a public application Load Balancer with path-based routing to private backends.
@@ -1262,7 +1262,7 @@ E. Permit backend application ingress from the public client's entire address ra
 - **D — Correct:** HTTP routing supports selecting the backend set per requested path.
 - **E — Incorrect:** Backend access is intended only through the public entry point, not directly from clients.
 
-**Sources:** [Oracle: lb](https://docs.oracle.com/en-us/iaas/Content/Balance/Tasks/path-route-set_management.htm) · [Oracle: nsg](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/networksecuritygroups.htm)
+**Sources:** Oracle documentation: Load Balancer routing policies · Oracle documentation: Network security groups
 
 ---
 
@@ -1284,7 +1284,7 @@ D. Back up both volumes, restore both in the target AD, and launch there.
 - **C — Incorrect:** Preserving the volumes alone does not remove the same-AD attachment restriction.
 - **D — Correct:** Backup restore permits independent disks in the target AD, including a restored boot volume.
 
-**Sources:** [Oracle: backup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm) · [Oracle: boot](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/bootvolumebackups.htm) · [Oracle: vol](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm)
+**Sources:** Oracle documentation: Block volume backups · Oracle documentation: Boot volume backups · Oracle documentation: Block Volume overview
 
 ---
 
@@ -1308,7 +1308,7 @@ E. Extend the guest storage layers and filesystem to use the new device capacity
 - **D — Correct:** Performance autotuning addresses changing I/O demand within configured bounds.
 - **E — Correct:** Device size and filesystem size are different; guest expansion addresses the capacity gap.
 
-**Sources:** [Oracle: resize](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm) · [Oracle: tune](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/perf-based.htm)
+**Sources:** Oracle documentation: Online resizing of block and boot volumes · Oracle documentation: Performance-based autotuning
 
 ---
 
@@ -1326,11 +1326,11 @@ D. Replace the application's existing DRG route with a NAT Gateway default route
 **Answer:** C
 
 - **A — Incorrect:** That harms Site A without adding the missing Site B reachability.
-- **B — Incorrect:** Packet rules are already correct, and security rules cannot install missing DRG routes.
+- **B — Incorrect:** Packet rules are already correct, and security rules cannot supply missing DRG routes.
 - **C — Correct:** The correct routes must enter the DRG table used for the return path.
 - **D — Incorrect:** NAT does not provide the private VPN routing needed to reach Site B.
 
-**Sources:** [Oracle: drg](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/drg-create-attachment.htm) · [Oracle: vpn](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/overviewIPsec.htm)
+**Sources:** Oracle documentation: Creating DRG attachments · Oracle documentation: Site-to-Site VPN overview
 
 ---
 
@@ -1354,4 +1354,4 @@ E. Replace both group backup and replication with a single local clone.
 - **D — Correct:** Replication provides a recent remote coordinated recovery copy, separate from the backup history.
 - **E — Incorrect:** A local clone lacks scheduled historical recovery and off-region availability.
 
-**Sources:** [Oracle: gpol](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Scheduled_Backups.htm) · [Oracle: rep](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumereplication.htm) · [Oracle: gbackup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Volume_Group_Backups.htm)
+**Sources:** Oracle documentation: Scheduled volume group backups · Oracle documentation: Volume replication · Oracle documentation: Volume group backups

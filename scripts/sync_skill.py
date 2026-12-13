@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Synchronize and verify the project and marketplace skill packages."""
 import argparse
+import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -10,8 +12,61 @@ NAME = "oci-architect-exam-tutor"
 TARGETS = (
     ROOT / ".claude" / "skills" / NAME,
     ROOT / "skills" / NAME,
-    ROOT / "directory" / NAME / "skills" / NAME,
 )
+
+
+# The public Directory edition is independently edited: do not copy the
+# general-purpose Markdown (with external citations and shell examples) into it.
+DIRECTORY = ROOT / "directory" / NAME
+DIRECTORY_SKILL = DIRECTORY / "skills" / NAME
+UNSAFE_TEXT = re.compile(
+    r"https?://|www\.|[\w.-]+\.(?:com|org|net|io|ai|dev|edu)\b"
+    r"|\b(?:\d{1,3}\.){3}\d{1,3}\b"
+    r"|\b(?:curl|wget|npm|npx|pip install|git clone|sudo|powershell|SessionStart|CLAUDE\.md|window\.top)\b"
+    r"|--allowedTools|\.mcp\.json|\$\{|\$[A-Z_]+|&#\d+;"
+    r"|\b(?:df|du|lsblk|lsof|free|ls)\s+[-+]\w",
+    re.IGNORECASE,
+)
+QUESTION = re.compile(r"^### ([SXHV]\d+)\b", re.MULTILINE)
+KEY = re.compile(r"^(?:Key:|\*\*Answer:\*\*) ([A-F](?:[ ,]+[A-F])*)", re.MULTILINE)
+FLASHCARD = re.compile(r"^\| (F\d+) \|", re.MULTILINE)
+
+def check_directory(paths):
+    errors = []
+    actual = {p.relative_to(DIRECTORY_SKILL)
+              for p in DIRECTORY_SKILL.rglob("*") if p.is_file()}
+    if actual != set(paths):
+        errors.append("Directory study file set differs from the canonical study file set")
+    allowed = {DIRECTORY / "README.md", DIRECTORY / "PRIVACY.md",
+               DIRECTORY / "LICENSE", DIRECTORY / ".claude-plugin" / "plugin.json",
+               DIRECTORY / ".claude-plugin" / "icon.png",
+               *(DIRECTORY_SKILL / p for p in paths)}
+    actual_bundle = {p for p in DIRECTORY.rglob("*") if p.is_file()}
+    if actual_bundle != allowed:
+        errors.append("Directory package contains missing or unexpected files")
+    for path in sorted(actual_bundle & allowed):
+        if path.name == "icon.png":
+            continue
+        content = path.read_text(encoding="utf-8")
+        if path.name == "plugin.json":
+            manifest = json.loads(content)
+            # The policy explicitly permits URLs in manifest link fields.
+            for field in ("homepage", "repository", "privacyPolicyUrl",
+                          "supportUrl", "documentationUrl"):
+                manifest.pop(field, None)
+            content = json.dumps(manifest)
+        for lineno, line in enumerate(content.splitlines(), 1):
+            if UNSAFE_TEXT.search(line):
+                errors.append(f"Directory text requires review: {path.relative_to(ROOT)}:{lineno}")
+        if path.is_relative_to(DIRECTORY_SKILL):
+            relative = path.relative_to(DIRECTORY_SKILL)
+            original = (ROOT / relative).read_text(encoding="utf-8")
+            for pattern in (QUESTION, KEY, FLASHCARD):
+                if pattern.findall(original) != pattern.findall(content):
+                    errors.append(f"Directory question IDs or answer keys differ: {relative}")
+    for error in errors:
+        print(error, file=sys.stderr)
+    return not errors
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -33,7 +88,7 @@ def main():
         for target, stale, changed in plans:
             for p in sorted(stale | set(changed)):
                 print(f"Out of sync: {(target / p).relative_to(ROOT)}", file=sys.stderr)
-        return int(any(stale or changed for _, stale, changed in plans))
+        return int(not check_directory(paths) or any(stale or changed for _, stale, changed in plans))
     if any(stale for _, stale, _ in plans):
         for target, stale, _ in plans:
             for p in sorted(stale):
@@ -45,7 +100,7 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / p, dest)
         print(f"{target.relative_to(ROOT)}: {len(paths)} files, {len(changed)} updated")
-    return 0
+    return 0 if check_directory(paths) else 1
 
 if __name__ == "__main__":
     sys.exit(main())
