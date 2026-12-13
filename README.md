@@ -1,8 +1,12 @@
-# OCI Architect Exam Tutor — 1Z0-1072-26
+# OCI Architect Associate Exam Tutor — 1Z0-1072-26
 
 An independent, documentation-based AI study skill for the **Oracle Cloud Infrastructure Architect Associate 2026** certification (**1Z0-1072-26**).
 
 Learn the architectural reasoning behind OCI decisions, rather than memorize exam answer letters.
+
+## Exam editions
+
+Current edition: **2026.1** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
 
 ## What's included
 
@@ -17,7 +21,7 @@ Learn the architectural reasoning behind OCI decisions, rather than memorize exa
 Clone the repository, then use it as an agent skill in a tool that supports SKILL.md and relative references.
 
 ```sh
-git clone https://github.com/mathias82/oci-architect-exam-tutor-1z0-1072-26.git
+git clone https://github.com/mathias82/oci-architect-exam-tutor.git
 ```
 
 Import the repository folder as a skill if your agent supports it, or provide the SKILL.md and references folder to your AI assistant. Installation steps vary by client.
