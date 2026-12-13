@@ -10,7 +10,7 @@ Current edition: **2026.1** (1Z0-1072-26). Future exam versions will be tracked 
 
 ## What's included
 
-- 50 original scenario-based practice questions with English explanations.
+- 80 original scenario-based practice questions: 50 mixed, 26 OCI volume-intensive, and 4 supplemental Linux storage drills, with English explanations and documentation links.
 - 50 active-recall flashcards.
 - Focused theory, exam traps and comparison tables for IAM, networking, compute, storage, and security.
 - Adaptive one-question-at-a-time coaching, exact-match multi-select grading, spaced repetition, and unseen-mock readiness tracking.
@@ -106,6 +106,8 @@ Other examples:
 - Run an unseen 50-question mixed mock exam and grade it only after I finish.
 - Compare OCI NAT Gateway, Service Gateway, Internet Gateway and DRG, then quiz me on realistic private-network scenarios.
 - Drill me with flashcards based on my mistakes.
+- Weak Topics: Block Volume, Boot Volume, Volume Groups, Backups, Cloning, Replication, Volume Performance, Volume Attachments, Linux Storage (`du`, `df`).
+- Run Volume Intensive mode with 30 scenario-based questions, or use my weak volume topics for a 50-question mixed session.
 
 Keep personal scores, mistakes, screenshots and official practice-test material in a private location; do not commit them to this public repository.
 
@@ -131,6 +133,7 @@ Commit the updated source and mirror together. No Python or scripts are needed t
 | [Theory](references/theory.md) | Comparison tables and important distinctions |
 | [Flashcards](references/flashcards.md) | 50 active-recall cards |
 | [Scenarios](references/scenarios.md) | 50 original practice questions |
+| [Volume Intensive](references/volume-intensive.md) | 26 OCI volume cases + 4 supplemental Linux storage cases |
 | [Sources](references/sources.md) | Documentation and learning references |
 
 ## Scope and accuracy

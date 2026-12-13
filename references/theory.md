@@ -79,6 +79,22 @@ Scope: IAM, network, compute and storage, secure/scalable/cost-aware architectur
 - Block performance: Lower Cost 0 VPU/GB (large sequential I/O, price-conscious); Balanced 10 default; Higher 20; Ultra High 30+ (check attachment and shape). Capacity, IOPS, size and throughput are different bottlenecks. Lower Cost is a *recommendation* for certain sequential workloads, not universally highest throughput.
 - File Storage layers: IAM controls management APIs, network rules allow NFS connectivity, export options restrict clients (RO/RW/root squash), UNIX permissions govern UID/GID/file actions. Mount target is network endpoint; export path remote, mount point local. Diagnose route and port reachability before permissions. Stateful ingress alone may be enough only given appropriate client path and other rules; stateless paired rules can work as well.
 
+### Block Volume decision traps
+
+| Requirement | Decision / distinction |
+|---|---|
+| Attaching a volume | Select the instance's AD; compartments are not ADs. Choose iSCSI or supported paravirtualized attachment. |
+| Shared block writes | Shareable read/write plus a cluster-aware solution; raw shared disks are not managed NFS. |
+| Larger guest filesystem | Increase provisioned volume size, rescan and extend required guest storage layers; changing VPU is not resizing. In-place cloud shrink is not supported. |
+| Local independent copy | Direct clone, within same region, AD and tenancy; permitted cross-compartment copies need authorization. No continuing synchronization. |
+| Retained recovery point | Restore any suitable completed full or incremental backup. OCI manages dependency handling; no manual replay chain required. |
+| Multiple disks at one recovery point | Volume group backup or clone; crash consistency does not guarantee application consistency. Check current member count and total capacity. |
+| Regional DR | Asynchronous replication plus activation of a destination replica; retain historical backups independently. Activate a replica group together for its coordinated point. |
+| Changing I/O needs | Performance-based autotuning reacts to observed I/O within configured bounds; detached autotuning responds to attachment state. |
+| Linux validation (supplemental) | `df -h /mount` reports filesystem capacity/use; `du -sh /path` reports a directory tree's allocated disk use. `df -i` checks inode usage. An unlinked file held open can continue consuming capacity; `lsof +L1` can locate unlinked open files. |
+
+Use [Volume Intensive](volume-intensive.md) for source-linked questions, including optional Linux troubleshooting. Review official sources before relying on exact limits and not as proof of official exam weighting.
+
 ## Architecture synthesis
 
 - RTO is tolerated recovery time; RPO is tolerated loss window. HA is availability; backup protects recovery; cross-region copies improve regional DR but don't guarantee RPO.

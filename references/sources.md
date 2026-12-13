@@ -19,10 +19,17 @@ Checked 2026-12-13 using public search and official pages. Prefer MyLearn for ex
 | Packet-level security | [Security rules](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm) |
 | VTAP | [VTAP](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/vtap.htm) |
 | Clones | [Cloning a block volume](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/cloningavolume.htm) |
-| Backup schedules, group policy exception | [Backup policies](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/schedulingvolumebackups.htm) |
+| Backup schedules, group policy exception | [Backup policies](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/schedulingvolumebackups.htm); [scheduled group-specific rules](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Scheduled_Backups.htm) |
 | Performance, sequential I/O | [Block volume performance](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm), [Lower Cost](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumelowercost.htm) |
 | Tiering | [Storage tiers](https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/understandingstoragetiers.htm) |
 | Retention / versioning / multipart | [Retention rules](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm) |
+
+## Volume-focused source routing
+- [Overview of Block Volume](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm): attachment modes, access types and replication.
+- [Volume groups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm): scope, size limits, consistency and group operations.
+- [Online resizing](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm): device expansion and guest follow-up.
+- [Detailed volume question bank](volume-intensive.md): per-question links for backup recovery, replication, activation and autotuning.
+- Supplemental Linux: [GNU Coreutils](https://gnu.org/software/coreutils/manual/coreutils.pdf), file space usage chapter (`df`, `du`); [lsof manual](https://man7.org/linux/man-pages/man8/lsof.8.html). These are not verified Oracle exam objectives.
 
 ## Additional lookup index
 Search the [OCI documentation](https://docs.oracle.com/en-us/iaas/Content/home.htm) by product plus exact feature: instance principals, policy reference, quotas, NAT gateway, service gateway, DRG route tables, local peering, private IP addresses, FastConnect BGP, DNS resolvers, Network Visualizer, OS Management Hub, volume groups, Object Storage PAR and versioning. Check source region, date, service type, and relevant constraints. If documentation contradicts a study resource, explain the distinction and use current explicit behavior; if unresolved, void the question.
