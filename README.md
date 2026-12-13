@@ -10,7 +10,7 @@ Current edition: **2026.1** (1Z0-1072-26). Future exam versions will be tracked 
 
 ## What's included
 
-- 80 original scenario-based practice questions: 50 mixed, 26 OCI volume-intensive, and 4 supplemental Linux storage drills, with English explanations and documentation links.
+- 120 original scenario-based practice questions: 50 mixed, 40 advanced exam-oriented, 26 OCI volume-intensive, and 4 supplemental Linux storage drills, with English explanations and documentation links.
 - 50 active-recall flashcards.
 - Focused theory, exam traps and comparison tables for IAM, networking, compute, storage, and security.
 - Adaptive one-question-at-a-time coaching, exact-match multi-select grading, spaced repetition, and unseen-mock readiness tracking.
@@ -99,7 +99,7 @@ In Claude, open **Customize > Skills**, choose **+ > Create skill > Upload a ski
 
 Use this prompt in either assistant:
 
-> Use the OCI Architect Exam Tutor skill. Ask 50 difficult original questions one at a time, grade strictly, explain every option in English, track my mistakes, and prioritize my weak topics. Do not reveal the answers until I respond.
+> Use the OCI Architect Exam Tutor skill. Ask 50 difficult original questions one at a time, grade strictly, explain every correct and incorrect option individually in English before advancing (one labeled rationale per displayed choice), track my mistakes, and prioritize my weak topics. Do not reveal the answers until I respond.
 
 Other examples:
 
@@ -133,6 +133,7 @@ Commit the updated source and mirror together. No Python or scripts are needed t
 | [Theory](references/theory.md) | Comparison tables and important distinctions |
 | [Flashcards](references/flashcards.md) | 50 active-recall cards |
 | [Scenarios](references/scenarios.md) | 50 original practice questions |
+| [Advanced exam scenarios](references/advanced-exam-scenarios.md) | 40 original, difficult mixed-topic scenarios |
 | [Volume Intensive](references/volume-intensive.md) | 26 OCI volume cases + 4 supplemental Linux storage cases |
 | [Sources](references/sources.md) | Documentation and learning references |
 

@@ -1,6 +1,6 @@
 # Original scenario seeds (not official exam questions)
 
-Use these 50 independent original items for drill or as templates. Keep the answers hidden. These stored answer positions are diversified, not a sequence to memorize. For every live attempt, independently shuffle all options, remap the entire correct set and explanation letters, and freeze that mapping until grading. For each new session rotate these seeds and generate distinct unseen scenarios from the theory (with current docs checks); don't count repeated seeds as unseen readiness evidence. All explanations are in English. "Choose N" means exact selection.
+Use these 50 independent original items for drill or as templates. Keep the answers hidden. These stored answer positions are diversified, not a sequence to memorize. For every live attempt, independently shuffle all options, remap the entire correct set and explanation letters, and freeze that mapping until grading. For each new session rotate these seeds and generate distinct unseen scenarios from the theory (with current docs checks); don't count repeated seeds as unseen readiness evidence. All explanations are in English. The seed key notes are compact starting points: the tutor must expand them into an individual, substantive correct/incorrect rationale for EVERY displayed option, including all unselected distractors, following the mandatory feedback contract in SKILL.md. "Choose N" means exact selection.
 
 ## Contents
 

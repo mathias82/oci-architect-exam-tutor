@@ -1,6 +1,6 @@
 # Volume Intensive — original OCI and Linux storage scenarios
 
-26 original public OCI architecture questions (V01–V26) plus 4 supplemental Linux troubleshooting questions (V27–V30). These are not official MyLearn or actual exam questions. The Linux items are optional operational background, not a claim about certification scope. Sources verified December 13, 2026; recheck changes and constraints before scoring. For every attempt, shuffle displayed options and remap keys and rationale labels before presentation, without changing the correct content. Keep keys, sources and rationales hidden until grading.
+26 original public OCI architecture questions (V01–V26) plus 4 supplemental Linux troubleshooting questions (V27–V30). These are not official MyLearn or actual exam questions. The Linux items are optional operational background, not a claim about certification scope. Sources verified December 13, 2026; recheck changes and constraints before scoring. For every attempt, shuffle displayed options and remap keys and rationale labels before presentation, without changing the correct content. Keep keys, sources and rationales hidden until grading. Display one individually labeled English rationale for every option after grading; never group or skip options.
 
 ## OCI Block and Boot Volumes
 
@@ -10,7 +10,12 @@ A. Create a security list that allows iSCSI from AD-2.
 B. Attach the AD-1 volume directly by adding a DRG route.
 C. Move the existing volume to the VM's compartment.
 D. Restore a suitable backup into AD-2 or create a new volume there.
-Key: D. A — Incorrect. Network permissions do not overcome placement. B — Incorrect. A DRG changes routing, not volume placement. C — Incorrect. Compartments organize resources; they do not relocate a disk to another AD. D — Correct. An attachable volume must be located in the instance's AD.
+Key: D.
+
+- A — **Incorrect:** Network permissions do not overcome placement.
+- B — **Incorrect:** A DRG changes routing, not volume placement.
+- C — **Incorrect:** Compartments organize resources; they do not relocate a disk to another AD.
+- D — **Correct:** An attachable volume must be located in the instance's AD.
 Sources: [create](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/creatingavolume.htm); [backups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm).
 
 ### V02 — Attachment type (Choose ONE)
@@ -19,7 +24,12 @@ A. Object Storage PAR
 B. Paravirtualized
 C. iSCSI
 D. NFS export
-Key: B. A — Incorrect. A PAR grants access to objects, not a virtual disk. B — Correct. The guest sees the virtual disk after the supported attachment operation. C — Incorrect. It may require guest connection setup when it is not configured automatically. D — Incorrect. This is an approach for File Storage rather than a Block Volume attachment.
+Key: B.
+
+- A — **Incorrect:** A PAR grants access to objects, not a virtual disk.
+- B — **Correct:** The guest sees the virtual disk after the supported attachment operation.
+- C — **Incorrect:** It may require guest connection setup when it is not configured automatically.
+- D — **Incorrect:** This is an approach for File Storage rather than a Block Volume attachment.
 Sources: [overview](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm).
 
 ### V03 — Shared write access (Choose TWO)
@@ -29,7 +39,13 @@ B. Use a conventional local filesystem on both VMs without coordination.
 C. Attach the volume using shareable read/write access.
 D. Treat a block attachment as an NFS export.
 E. Enable read-only attachment on both VMs.
-Key: A,C. A — Correct. Writers must coordinate updates to avoid corruption. B — Incorrect. Independent writers can corrupt shared data. C — Correct. This attachment mode allows concurrent writers. D — Incorrect. The block service does not automatically supply NFS semantics. E — Incorrect. Read-only access cannot satisfy the write requirement.
+Key: A,C.
+
+- A — **Correct:** Writers must coordinate updates to avoid corruption.
+- B — **Incorrect:** Independent writers can corrupt shared data.
+- C — **Correct:** This attachment mode allows concurrent writers.
+- D — **Incorrect:** The block service does not automatically supply NFS semantics.
+- E — **Incorrect:** Read-only access cannot satisfy the write requirement.
 Sources: [overview](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm).
 
 ### V04 — Read-only access (Choose ONE)
@@ -38,7 +54,12 @@ A. Assign an Object Storage retention policy.
 B. Attach the data volume as read-only.
 C. Select Higher Performance for the volume.
 D. Attach with ordinary read/write permissions and rely on a budget.
-Key: B. A — Incorrect. Bucket controls do not apply to this attachment. B — Correct. This prevents guest writes through the attachment. C — Incorrect. A performance tier does not restrict writes. D — Incorrect. A budget does not prohibit disk writes.
+Key: B.
+
+- A — **Incorrect:** Bucket controls do not apply to this attachment.
+- B — **Correct:** This prevents guest writes through the attachment.
+- C — **Incorrect:** A performance tier does not restrict writes.
+- D — **Incorrect:** A budget does not prohibit disk writes.
 Sources: [overview](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm).
 
 ### V05 — Online capacity expansion (Choose TWO)
@@ -48,7 +69,13 @@ B. Increase the OCI volume size.
 C. Increase VPUs/GB only.
 D. Shrink the current OCI volume before expanding it.
 E. Change from a private to a public subnet.
-Key: A,B. A — Correct. The guest storage layers must expose the expanded capacity. B — Correct. The underlying virtual disk needs additional capacity. C — Incorrect. Performance settings do not increase disk capacity. D — Incorrect. The service supports increasing volume size, not this shrink-first workflow. E — Incorrect. Network placement has no effect on disk size.
+Key: A,B.
+
+- A — **Correct:** The guest storage layers must expose the expanded capacity.
+- B — **Correct:** The underlying virtual disk needs additional capacity.
+- C — **Incorrect:** Performance settings do not increase disk capacity.
+- D — **Incorrect:** The service supports increasing volume size, not this shrink-first workflow.
+- E — **Incorrect:** Network placement has no effect on disk size.
 Sources: [resize](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm); [edit](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/editvolume.htm).
 
 ### V06 — Size constraints (Choose ONE)
@@ -57,7 +84,12 @@ A. Detach the disk and shrink its cloud size directly.
 B. Reduce the OCI volume size once df reports less than 500 GB.
 C. Create a smaller supported volume and migrate validated data rather than shrinking the existing volume in place.
 D. Set Lower Cost performance, which halves the provisioned capacity.
-Key: C. A — Incorrect. Detaching does not make OCI volume shrink supported. B — Incorrect. Guest free space does not enable in-place shrink. C — Correct. OCI volume resizing only permits growth; migration is a separate operation. D — Incorrect. Performance settings do not resize the volume.
+Key: C.
+
+- A — **Incorrect:** Detaching does not make OCI volume shrink supported.
+- B — **Incorrect:** Guest free space does not enable in-place shrink.
+- C — **Correct:** OCI volume resizing only permits growth; migration is a separate operation.
+- D — **Incorrect:** Performance settings do not resize the volume.
 Sources: [edit](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/editvolume.htm).
 
 ### V07 — Independent development copy (Choose ONE)
@@ -66,7 +98,12 @@ A. Read-only shareable attachment
 B. Direct Block Volume clone
 C. Increase the original disk's performance tier.
 D. Continuous cross-region replication
-Key: B. A — Incorrect. It is neither an independent copy nor writable. B — Correct. A clone is an independent copy from the source at a particular point in time. C — Incorrect. This changes the source disk's performance rather than producing a copy. D — Incorrect. It targets replicas for DR and is unnecessary for the stated local copy.
+Key: B.
+
+- A — **Incorrect:** It is neither an independent copy nor writable.
+- B — **Correct:** A clone is an independent copy from the source at a particular point in time.
+- C — **Incorrect:** This changes the source disk's performance rather than producing a copy.
+- D — **Incorrect:** It targets replicas for DR and is unnecessary for the stated local copy.
 Sources: [clone](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/cloningavolume.htm).
 
 ### V08 — Clone vs replica (Choose ONE)
@@ -75,7 +112,12 @@ A. The clone continuously synchronizes until it is detached.
 B. The clone remains read-only for the life of the original.
 C. The clone automatically moves to an alternate AD.
 D. The original's subsequent writes do not automatically appear on the clone.
-Key: D. A — Incorrect. That is not the lifecycle of a point-in-time clone. B — Incorrect. The clone can be used as a normal independent volume. C — Incorrect. A direct clone stays within the permitted source location. D — Correct. A clone captures the source at creation and then diverges.
+Key: D.
+
+- A — **Incorrect:** That is not the lifecycle of a point-in-time clone.
+- B — **Incorrect:** The clone can be used as a normal independent volume.
+- C — **Incorrect:** A direct clone stays within the permitted source location.
+- D — **Correct:** A clone captures the source at creation and then diverges.
 Sources: [clone](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/cloningavolume.htm).
 
 ### V09 — Clone placement (Choose ONE)
@@ -84,7 +126,12 @@ A. Create a backup and restore it in AD-3.
 B. Request a direct clone in AD-3.
 C. Enable shareable access and attach directly in AD-3.
 D. Move the source to a different compartment before a direct clone.
-Key: A. A — Correct. A regional backup can be restored into the desired AD. B — Incorrect. Direct clones stay in the original AD. C — Incorrect. Shareable access does not remove the AD attachment restriction. D — Incorrect. Compartments do not change the location constraint.
+Key: A.
+
+- A — **Correct:** A regional backup can be restored into the desired AD.
+- B — **Incorrect:** Direct clones stay in the original AD.
+- C — **Incorrect:** Shareable access does not remove the AD attachment restriction.
+- D — **Incorrect:** Compartments do not change the location constraint.
 Sources: [clone](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/cloningavolume.htm); [backups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm).
 
 ### V10 — Incremental recovery (Choose ONE)
@@ -93,7 +140,12 @@ A. An incremental backup can only recover changed files as separate objects.
 B. The operator must manually apply every earlier incremental backup in chronological order.
 C. The selected incremental backup can restore the entire volume as of its recovery point without manually replaying its predecessors.
 D. All backups become unusable whenever the oldest full backup expires.
-Key: C. A — Incorrect. Block Volume recovery restores volume content. B — Incorrect. The managed recovery mechanism does not require that manual replay. C — Correct. OCI manages backup dependencies and permits full recovery from the selected backup; storage consumption can adjust. D — Incorrect. OCI preserves the ability to recover from retained backups.
+Key: C.
+
+- A — **Incorrect:** Block Volume recovery restores volume content.
+- B — **Incorrect:** The managed recovery mechanism does not require that manual replay.
+- C — **Correct:** OCI manages backup dependencies and permits full recovery from the selected backup; storage consumption can adjust.
+- D — **Incorrect:** OCI preserves the ability to recover from retained backups.
 Sources: [backups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm).
 
 ### V11 — Retention and timing (Choose TWO)
@@ -103,7 +155,13 @@ B. A volume clone is automatically retained indefinitely as an Object Storage ba
 C. Changing a volume to Lower Cost prevents backup expiration.
 D. Scheduled policy-based backups can expire under their retention settings.
 E. Use an appropriate manual backup for the recovery point that must outlive scheduled expiry.
-Key: D,E. A — Incorrect. The actual start can be delayed. B — Incorrect. A clone is a separate volume resource. C — Incorrect. Performance and backup retention are distinct. D — Correct. Retention controls how long scheduled recovery points remain available. E — Correct. Manual backup lifecycle can be managed separately; verify applicable retention controls.
+Key: D,E.
+
+- A — **Incorrect:** The actual start can be delayed.
+- B — **Incorrect:** A clone is a separate volume resource.
+- C — **Incorrect:** Performance and backup retention are distinct.
+- D — **Correct:** Retention controls how long scheduled recovery points remain available.
+- E — **Correct:** Manual backup lifecycle can be managed separately; verify applicable retention controls.
 Sources: [policies](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/schedulingvolumebackups.htm); [backups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm).
 
 ### V12 — Cross-region scheduled copies (Choose ONE)
@@ -112,7 +170,12 @@ A. Duplicate or create a user-defined policy, configure a destination region and
 B. Edit the retention and cross-region settings directly on the Oracle-defined policy.
 C. Set a File Storage export rule allowing the destination region.
 D. Attach the source volume simultaneously in both regions.
-Key: A. A — Correct. Automatic scheduled backup copies require a configurable user-defined policy. B — Incorrect. The predefined schedules are not editable in this way. C — Incorrect. NFS export controls do not configure block backup copies. D — Incorrect. The block attachment cannot span regions.
+Key: A.
+
+- A — **Correct:** Automatic scheduled backup copies require a configurable user-defined policy.
+- B — **Incorrect:** The predefined schedules are not editable in this way.
+- C — **Incorrect:** NFS export controls do not configure block backup copies.
+- D — **Incorrect:** The block attachment cannot span regions.
 Sources: [policies](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/schedulingvolumebackups.htm); [crosscopy](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-destinationregion-bv-volume-backup-policy.htm).
 
 ### V13 — Recovery after AD loss (Choose ONE)
@@ -121,7 +184,12 @@ A. Attach the unavailable local volume by enabling a NAT gateway.
 B. Wait for the source disk to return because backups only restore to the source AD.
 C. Restore a volume from the backup into another available AD.
 D. Increase the unavailable volume's VPU setting.
-Key: C. A — Incorrect. Internet egress cannot revive inaccessible storage. B — Incorrect. Backup restore is not restricted to the original AD. C — Correct. Recovery can use a retained backup without access to its original source volume. D — Incorrect. Performance configuration is not an AD recovery strategy.
+Key: C.
+
+- A — **Incorrect:** Internet egress cannot revive inaccessible storage.
+- B — **Incorrect:** Backup restore is not restricted to the original AD.
+- C — **Correct:** Recovery can use a retained backup without access to its original source volume.
+- D — **Incorrect:** Performance configuration is not an AD recovery strategy.
 Sources: [backups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm).
 
 ### V14 — Group consistency (Choose TWO)
@@ -131,7 +199,13 @@ B. Only Object Storage objects can belong to a volume group.
 C. Independent backups started at arbitrary times guarantee the same recovery point.
 D. A volume group backup can provide a coordinated crash-consistent recovery point.
 E. A crash-consistent backup always proves application-level transaction consistency.
-Key: A,D. A — Correct. Both volume types can be members within the group's applicable limits. B — Incorrect. Volume groups contain block/boot volumes, not bucket objects. C — Incorrect. Separate schedules need not capture one coordinated state. D — Correct. The operation coordinates the member storage snapshots. E — Incorrect. Applications may require quiescing or application-aware procedures.
+Key: A,D.
+
+- A — **Correct:** Both volume types can be members within the group's applicable limits.
+- B — **Incorrect:** Volume groups contain block/boot volumes, not bucket objects.
+- C — **Incorrect:** Separate schedules need not capture one coordinated state.
+- D — **Correct:** The operation coordinates the member storage snapshots.
+- E — **Incorrect:** Applications may require quiescing or application-aware procedures.
 Sources: [groups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm); [groupbackups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Volume_Group_Backups.htm).
 
 ### V15 — Group backup scheduling (Choose ONE)
@@ -140,7 +214,12 @@ A. Use a NAT gateway schedule for all volumes.
 B. Assign different predefined policies to each member and assume synchronized snapshots.
 C. Set identical VPU values on every member.
 D. Assign a user-defined backup policy to the volume group; resolve conflicting member assignments first.
-Key: D. A — Incorrect. NAT does not manage data-protection policies. B — Incorrect. Independent policies are not a coordinated group backup. C — Incorrect. A common performance value does not schedule snapshots. D — Correct. The group-specific scheduling rules allow group-level custom policy management.
+Key: D.
+
+- A — **Incorrect:** NAT does not manage data-protection policies.
+- B — **Incorrect:** Independent policies are not a coordinated group backup.
+- C — **Incorrect:** A common performance value does not schedule snapshots.
+- D — **Correct:** The group-specific scheduling rules allow group-level custom policy management.
 Sources: [grouppolicies](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups_topic-Scheduled_Backups.htm); [groupcreate](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/create-volume-group.htm).
 
 ### V16 — Volume group limits (Choose ONE)
@@ -149,7 +228,12 @@ A. The design is permitted because each individual disk is less than 32 TB.
 B. The design is permitted because only data volumes count toward total capacity.
 C. The total exceeds the 128 TB combined limit even though the volume count is 32.
 D. Only identical volume sizes prevent the group from being created.
-Key: C. A — Incorrect. The per-volume limit does not override the combined group limit. B — Incorrect. Boot as well as data volumes count toward group size. C — Correct. Both limits apply: 32 members and 128 TB combined, including boot volumes. D — Incorrect. Volumes of different sizes can be grouped.
+Key: C.
+
+- A — **Incorrect:** The per-volume limit does not override the combined group limit.
+- B — **Incorrect:** Boot as well as data volumes count toward group size.
+- C — **Correct:** Both limits apply: 32 members and 128 TB combined, including boot volumes.
+- D — **Incorrect:** Volumes of different sizes can be grouped.
 Sources: [groups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm).
 
 ### V17 — Member policy conflict (Choose ONE)
@@ -158,7 +242,12 @@ A. Apply another individual policy so OCI chooses the newest one.
 B. Delete the existing disk and all backups.
 C. Remove the individual policy assignment before adding the volume to the policy-managed group.
 D. Enable iSCSI; the group then ignores the conflict.
-Key: C. A — Incorrect. Additional policy assignments do not resolve the group conflict. B — Incorrect. Removing an assignment does not require destroying the storage. C — Correct. The documented group creation flow prevents conflicting assignments. D — Incorrect. Attachment type does not govern backup policy assignment.
+Key: C.
+
+- A — **Incorrect:** Additional policy assignments do not resolve the group conflict.
+- B — **Incorrect:** Removing an assignment does not require destroying the storage.
+- C — **Correct:** The documented group creation flow prevents conflicting assignments.
+- D — **Incorrect:** Attachment type does not govern backup policy assignment.
 Sources: [groupcreate](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/create-volume-group.htm).
 
 ### V18 — Boot volume lifecycle (Choose TWO)
@@ -168,7 +257,13 @@ B. A released private IP preserves the old OS filesystem.
 C. A retained boot volume can be used to launch a compatible replacement or connected as a data disk for inspection.
 D. Terminate with the boot-volume deletion option selected.
 E. Confirm that the boot volume is preserved when terminating the instance.
-Key: C,E. A — Incorrect. Local NVMe data does not survive instance termination. B — Incorrect. An address is not a storage resource. C — Correct. Boot volume persistence supports these recovery workflows. D — Incorrect. That destroys the disk rather than retaining it. E — Correct. A preserved boot volume remains a separate storage resource.
+Key: C,E.
+
+- A — **Incorrect:** Local NVMe data does not survive instance termination.
+- B — **Incorrect:** An address is not a storage resource.
+- C — **Correct:** Boot volume persistence supports these recovery workflows.
+- D — **Incorrect:** That destroys the disk rather than retaining it.
+- E — **Correct:** A preserved boot volume remains a separate storage resource.
 Sources: [terminate](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm); [bootbackup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/bootvolumebackups.htm).
 
 ### V19 — Boot backup while running (Choose ONE)
@@ -177,7 +272,12 @@ A. The backup is automatically an application-aware database backup.
 B. A boot volume backup can be taken while the instance is running.
 C. A running VM must always be terminated before any boot backup.
 D. Only cloning is supported for boot disks.
-Key: B. A — Incorrect. Crash consistency and application transaction consistency are not the same. B — Correct. The block service supports online boot backups. C — Incorrect. Termination is not required for a crash-consistent backup. D — Incorrect. Boot disks also support managed backups.
+Key: B.
+
+- A — **Incorrect:** Crash consistency and application transaction consistency are not the same.
+- B — **Correct:** The block service supports online boot backups.
+- C — **Incorrect:** Termination is not required for a crash-consistent backup.
+- D — **Incorrect:** Boot disks also support managed backups.
 Sources: [bootbackup](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/bootvolumebackups.htm).
 
 ### V20 — Replica recovery (Choose ONE)
@@ -186,7 +286,12 @@ A. Activate the replica in the destination location and attach the resulting vol
 B. Attach the replica directly as a regular writable volume without activation.
 C. Change the source disk from Balanced to Higher Performance.
 D. Change the primary volume's compartment to the destination region.
-Key: A. A — Correct. Activation materializes a new volume from the replica. B — Incorrect. A replica is not the attachable normal volume created by activation. C — Incorrect. Performance configuration does not activate the replica. D — Incorrect. A compartment move is not regional replication recovery.
+Key: A.
+
+- A — **Correct:** Activation materializes a new volume from the replica.
+- B — **Incorrect:** A replica is not the attachable normal volume created by activation.
+- C — **Incorrect:** Performance configuration does not activate the replica.
+- D — **Incorrect:** A compartment move is not regional replication recovery.
 Sources: [activate](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-activate-replica-bv-volume.htm); [overview](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm).
 
 ### V21 — Replication tradeoffs (Choose TWO)
@@ -196,7 +301,13 @@ B. Keep an appropriate historical backup strategy alongside replication.
 C. Activating a replica automatically makes all application components healthy.
 D. Replication automatically creates unlimited independent historical snapshots.
 E. Asynchronous volume replication supports ongoing regional DR copies.
-Key: B,E. A — Incorrect. Asynchrony permits lag, so zero RPO is not automatic. B — Correct. A replica may propagate unwanted writes, while retained backups provide older recovery points. C — Incorrect. Storage activation is only one step in application recovery. D — Incorrect. The replication feature is not a replacement for historical backups. E — Correct. Replica data may lag the primary; evaluate actual recovery-point requirements.
+Key: B,E.
+
+- A — **Incorrect:** Asynchrony permits lag, so zero RPO is not automatic.
+- B — **Correct:** A replica may propagate unwanted writes, while retained backups provide older recovery points.
+- C — **Incorrect:** Storage activation is only one step in application recovery.
+- D — **Incorrect:** The replication feature is not a replacement for historical backups.
+- E — **Correct:** Replica data may lag the primary; evaluate actual recovery-point requirements.
 Sources: [overview](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/overview.htm); [backups](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm); [activate](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-activate-replica-bv-volume.htm).
 
 ### V22 — Group replica activation (Choose ONE)
@@ -205,7 +316,12 @@ A. Enable Object Storage auto-tiering before activation.
 B. Activate arbitrary member replicas from unrelated times.
 C. Activate the volume group replica together.
 D. Attach source volumes across regions directly.
-Key: C. A — Incorrect. Object tiering does not coordinate group replica recovery. B — Incorrect. This risks inconsistent recovery points. C — Correct. Group activation preserves the coordinated synchronization point. D — Incorrect. A normal volume attachment does not span regions.
+Key: C.
+
+- A — **Incorrect:** Object tiering does not coordinate group replica recovery.
+- B — **Incorrect:** This risks inconsistent recovery points.
+- C — **Correct:** Group activation preserves the coordinated synchronization point.
+- D — **Incorrect:** A normal volume attachment does not span regions.
 Sources: [groupactivate](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-activate-replica-bv-volume-group.htm).
 
 ### V23 — Performance vs capacity (Choose ONE)
@@ -214,7 +330,12 @@ A. Only the block backup retention period.
 B. The disk's selected performance level, IOPS/throughput limits, attachment and compute shape constraints.
 C. Only whether the VCN has an internet gateway.
 D. Only the free space shown by df.
-Key: B. A — Incorrect. Retention is independent of runtime I/O performance. B — Correct. The actual bottleneck determines the useful performance change. C — Incorrect. Public internet routes do not resolve storage performance throttling. D — Incorrect. Free capacity alone does not diagnose I/O throttling.
+Key: B.
+
+- A — **Incorrect:** Retention is independent of runtime I/O performance.
+- B — **Correct:** The actual bottleneck determines the useful performance change.
+- C — **Incorrect:** Public internet routes do not resolve storage performance throttling.
+- D — **Incorrect:** Free capacity alone does not diagnose I/O throttling.
 Sources: [performance](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm); [changeperf](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/changingvolumeperformance.htm).
 
 ### V24 — Performance tiers (Choose TWO)
@@ -224,7 +345,13 @@ B. Lower Cost can be suitable if measured throughput and IOPS needs fit its limi
 C. Validate volume size, attachment and compute limits against actual performance needs.
 D. Choosing 0 VPUs/GB necessarily maximizes IOPS for every application.
 E. Increasing the filesystem's free capacity automatically changes its provisioned VPU setting.
-Key: B,C. A — Incorrect. Unnecessary performance can increase cost. B — Correct. The workload's I/O characteristics and cost target support evaluating this tier. C — Correct. Nominal tier alone is insufficient to predict end-to-end performance. D — Incorrect. Lower Cost is not a universal performance maximum. E — Incorrect. Logical capacity and provisioned performance are separate.
+Key: B,C.
+
+- A — **Incorrect:** Unnecessary performance can increase cost.
+- B — **Correct:** The workload's I/O characteristics and cost target support evaluating this tier.
+- C — **Correct:** Nominal tier alone is insufficient to predict end-to-end performance.
+- D — **Incorrect:** Lower Cost is not a universal performance maximum.
+- E — **Incorrect:** Logical capacity and provisioned performance are separate.
 Sources: [performance](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm).
 
 ### V25 — Dynamic performance scaling (Choose ONE)
@@ -233,7 +360,12 @@ A. Performance-based autotuning with an appropriate baseline and maximum.
 B. Set a volume group backup schedule.
 C. Detached-volume autotuning alone.
 D. Increase the retention period of an incremental backup.
-Key: A. A — Correct. The service responds to monitored volume demand within the specified range. B — Incorrect. Backup schedules trigger snapshots, not runtime performance adjustment. C — Incorrect. This feature responds to attachment state rather than attached workload demand. D — Incorrect. Backup retention does not scale live disk performance.
+Key: A.
+
+- A — **Correct:** The service responds to monitored volume demand within the specified range.
+- B — **Incorrect:** Backup schedules trigger snapshots, not runtime performance adjustment.
+- C — **Incorrect:** This feature responds to attachment state rather than attached workload demand.
+- D — **Incorrect:** Backup retention does not scale live disk performance.
 Sources: [autotune](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/perf-based.htm).
 
 ### V26 — Detached cost optimization (Choose ONE)
@@ -242,7 +374,12 @@ A. Convert the volume's backup policy to manual backup only.
 B. Enable replication to a second region.
 C. Delete the volume whenever it is detached.
 D. Enable detached-volume autotuning.
-Key: D. A — Incorrect. Backup scheduling is independent of detached performance. B — Incorrect. A replica adds a recovery copy rather than tuning a detached disk's performance. C — Incorrect. This risks data loss and is not a reversible tuning feature. D — Correct. After the documented timing conditions, effective detached performance is reduced and returns to the default when reattached.
+Key: D.
+
+- A — **Incorrect:** Backup scheduling is independent of detached performance.
+- B — **Incorrect:** A replica adds a recovery copy rather than tuning a detached disk's performance.
+- C — **Incorrect:** This risks data loss and is not a reversible tuning feature.
+- D — **Correct:** After the documented timing conditions, effective detached performance is reduced and returns to the default when reattached.
 Sources: [detached](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/detached-perf.htm).
 
 ## Linux guest storage troubleshooting (supplemental)
@@ -254,7 +391,13 @@ B. ip addr
 C. free -h
 D. df -h /data
 E. ls -l /data
-Key: A,D. A — Correct. Summarizes disk use attributed to the directory tree. B — Incorrect. Reports network interfaces and addresses. C — Incorrect. Reports memory, not mounted filesystem capacity. D — Correct. Reports capacity and usage of the filesystem containing /data. E — Incorrect. Lists entries but does not provide total filesystem availability.
+Key: A,D.
+
+- A — **Correct:** Summarizes disk use attributed to the directory tree.
+- B — **Incorrect:** Reports network interfaces and addresses.
+- C — **Incorrect:** Reports memory, not mounted filesystem capacity.
+- D — **Correct:** Reports capacity and usage of the filesystem containing /data.
+- E — **Incorrect:** Lists entries but does not provide total filesystem availability.
 Sources: [gnu](https://gnu.org/software/coreutils/manual/coreutils.pdf).
 
 ### V28 — Deleted but open file (Linux supplemental) (Choose ONE)
@@ -263,7 +406,12 @@ A. Deleting the filename necessarily frees every occupied block immediately.
 B. Increasing VPUs/GB releases the held blocks.
 C. du includes deleted files but df omits them.
 D. The unlinked file's allocated blocks remain in use until the open references are released.
-Key: D. A — Incorrect. Open references may keep the file's storage alive. B — Incorrect. OCI performance settings do not close guest file references. C — Incorrect. This reverses the relevant accounting behavior. D — Correct. df accounts for allocated filesystem space while a directory walk cannot find the removed entry.
+Key: D.
+
+- A — **Incorrect:** Open references may keep the file's storage alive.
+- B — **Incorrect:** OCI performance settings do not close guest file references.
+- C — **Incorrect:** This reverses the relevant accounting behavior.
+- D — **Correct:** df accounts for allocated filesystem space while a directory walk cannot find the removed entry.
 Sources: [gnu](https://gnu.org/software/coreutils/manual/coreutils.pdf); [lsof](https://man7.org/linux/man-pages/man8/lsof.8.html).
 
 ### V29 — Inode exhaustion (Linux supplemental) (Choose ONE)
@@ -272,7 +420,12 @@ A. df -i
 B. du -sh /data
 C. lsblk
 D. free -h
-Key: A. A — Correct. On GNU/Linux this reports inode utilization instead of data-block utilization. B — Incorrect. This reports directory storage use, not remaining inodes. C — Incorrect. This lists block devices; it does not report free inodes. D — Incorrect. This measures memory, not filesystem inodes.
+Key: A.
+
+- A — **Correct:** On GNU/Linux this reports inode utilization instead of data-block utilization.
+- B — **Incorrect:** This reports directory storage use, not remaining inodes.
+- C — **Incorrect:** This lists block devices; it does not report free inodes.
+- D — **Incorrect:** This measures memory, not filesystem inodes.
 Sources: [gnu](https://gnu.org/software/coreutils/manual/coreutils.pdf).
 
 ### V30 — Guest vs cloud capacity (Linux supplemental) (Choose ONE)
@@ -281,6 +434,11 @@ A. Verify the guest storage layout, then extend the applicable partition/logical
 B. Switch the VCN's default route to an internet gateway.
 C. Recreate the existing filesystem immediately without migration or backup.
 D. Change the volume from Balanced to Higher Performance.
-Key: A. A — Correct. The device can be larger than the filesystem living on it. B — Incorrect. Routing cannot change filesystem capacity. C — Incorrect. Destructive formatting is unnecessary and can erase the data. D — Incorrect. This will not grow guest filesystem structures.
+Key: A.
+
+- A — **Correct:** The device can be larger than the filesystem living on it.
+- B — **Incorrect:** Routing cannot change filesystem capacity.
+- C — **Incorrect:** Destructive formatting is unnecessary and can erase the data.
+- D — **Incorrect:** This will not grow guest filesystem structures.
 Sources: [resize](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm); [gnu](https://gnu.org/software/coreutils/manual/coreutils.pdf).
 

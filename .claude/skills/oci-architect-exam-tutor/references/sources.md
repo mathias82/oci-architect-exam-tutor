@@ -36,6 +36,7 @@ Search the [OCI documentation](https://docs.oracle.com/en-us/iaas/Content/home.h
 
 ## Important documentation nuances
 - Autoscaling: "one or more policies" broadly true; metric-based permits one policy; schedule-based permits multiple, never mixed in a configuration.
+- File Storage: Current public OCI documentation describes five access-control layers including NFSv3 Kerberos security; traditional UNIX-authenticated NFS questions may ask specifically for four applicable controls. Do not imply that Kerberos is absent from current OCI.
 - File Storage: stateful ingress alone is conditional on existing topology, permissions and routes; stateful does not grant NFS read-only. Explicitly paired stateless rules can also support NFS.
 - Block performance: Lower Cost recommended for large sequential I/O, but actual performance requirements can justify higher tiers.
 - Backup policies: Silver schedule confirmed in public OCI; Cloud@Customer policy content differs. Scheduled groups need custom policy despite generic wording in docs.
