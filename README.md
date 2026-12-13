@@ -16,25 +16,118 @@ Current edition: **2026.1** (1Z0-1072-26). Future exam versions will be tracked 
 - Adaptive one-question-at-a-time coaching, exact-match multi-select grading, spaced repetition, and unseen-mock readiness tracking.
 - Direct links to official OCI documentation.
 
-## Getting started
+## Installation
 
-Clone the repository, then use it as an agent skill in a tool that supports SKILL.md and relative references.
+The same self-contained Agent Skill works in GitHub Copilot and Claude Code. Both recognize the [shared project skill directory](.claude/skills/oci-architect-exam-tutor/SKILL.md); there is no need to install two project copies or configure an MCP server.
+
+### 1. Clone the repository
 
 ```sh
 git clone https://github.com/mathias82/oci-architect-exam-tutor.git
+cd oci-architect-exam-tutor
 ```
 
-Import the repository folder as a skill if your agent supports it, or provide the SKILL.md and references folder to your AI assistant. Installation steps vary by client.
+### 2. GitHub Copilot
 
-Example prompt:
+**VS Code:** Open the cloned folder in VS Code, open Copilot Chat in Agent mode, and ask it to use `oci-architect-exam-tutor`. Use a current Copilot/client version that supports Agent Skills.
 
-> Use the OCI Architect Exam Tutor skill. Ask 50 difficult questions one at a time, grade strictly, explain every option in English, and prioritize my mistakes.
+**Copilot CLI:** From the repository directory, start `copilot`. In an existing session, run `/skills reload` and `/skills get oci-architect-exam-tutor` to check discovery. Invoke the skill with:
+
+```text
+/oci-architect-exam-tutor
+```
+
+### 3. Claude Code
+
+Start Claude Code from the cloned directory:
+
+```sh
+claude
+```
+
+Then invoke the project skill:
+
+```text
+/oci-architect-exam-tutor
+```
+
+Approve workspace trust if requested. A current Claude Code installation and account are required.
+
+### 4. Optional: install for all local projects
+
+From the cloned repository, copy the complete skill folder (including `references/`) to the appropriate user-level directory. On macOS/Linux:
+
+```sh
+# GitHub Copilot (choose this for Copilot)
+mkdir -p ~/.copilot/skills
+cp -R .claude/skills/oci-architect-exam-tutor ~/.copilot/skills/
+
+# Claude Code (choose this for Claude Code)
+mkdir -p ~/.claude/skills
+cp -R .claude/skills/oci-architect-exam-tutor ~/.claude/skills/
+```
+
+On Windows PowerShell:
+
+```powershell
+# GitHub Copilot
+New-Item -ItemType Directory -Force "$HOME/.copilot/skills" | Out-Null
+Copy-Item -Recurse -Force .claude/skills/oci-architect-exam-tutor "$HOME/.copilot/skills/"
+
+# Claude Code
+New-Item -ItemType Directory -Force "$HOME/.claude/skills" | Out-Null
+Copy-Item -Recurse -Force .claude/skills/oci-architect-exam-tutor "$HOME/.claude/skills/"
+```
+
+Restart the relevant agent or reload skills where supported. To update a project clone, run `git pull --ff-only`; to update a personal copy, recopy the complete folder after pulling. Avoid installing multiple copies into locations scanned by the same agent, since they may shadow one another.
+
+### 5. Claude.ai (web/desktop)
+
+If custom Skills are enabled for your Claude account, package the full skill folder as a ZIP. From the repository root:
+
+```sh
+cd .claude/skills
+zip -r ../../oci-architect-exam-tutor.zip oci-architect-exam-tutor
+cd ../..
+```
+
+Alternatively, compress the `oci-architect-exam-tutor` folder using your operating system. The ZIP must contain the named skill folder, with `SKILL.md` and `references/` inside it.
+
+In Claude, open **Customize > Skills**, choose **+ > Create skill > Upload a skill**, upload the ZIP, and enable it. Re-upload when you want a newer edition. This is separate from the local Claude Code installation.
+
+### 6. Start studying
+
+Use this prompt in either assistant:
+
+> Use the OCI Architect Exam Tutor skill. Ask 50 difficult original questions one at a time, grade strictly, explain every option in English, track my mistakes, and prioritize my weak topics. Do not reveal the answers until I respond.
+
+Other examples:
+
+- Run an unseen 50-question mixed mock exam and grade it only after I finish.
+- Compare OCI NAT Gateway, Service Gateway, Internet Gateway and DRG, then quiz me on realistic private-network scenarios.
+- Drill me with flashcards based on my mistakes.
+
+Keep personal scores, mistakes, screenshots and official practice-test material in a private location; do not commit them to this public repository.
+
+Official setup guides: [GitHub Copilot Agent Skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills), [Claude Code Skills](https://code.claude.com/docs/en/skills), [Claude custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills).
+
+## Maintaining the shared package
+
+The root `SKILL.md` and `references/` are the source of truth, retained for existing installations and generic Agent Skills clients. The `.claude/skills/oci-architect-exam-tutor/` package is a self-contained generated mirror for both Copilot and Claude. After editing the root skill/references, run:
+
+```sh
+python3 scripts/sync_skill.py
+python3 scripts/sync_skill.py --check
+```
+
+Commit the updated source and mirror together. No Python or scripts are needed to use the skill itself.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| [SKILL.md](SKILL.md) | Agent tutor instructions |
+| [SKILL.md](SKILL.md) | Canonical agent tutor instructions |
+| [Shared agent package](.claude/skills/oci-architect-exam-tutor/SKILL.md) | Ready-to-use GitHub Copilot / Claude Code skill |
 | [Theory](references/theory.md) | Comparison tables and important distinctions |
 | [Flashcards](references/flashcards.md) | 50 active-recall cards |
 | [Scenarios](references/scenarios.md) | 50 original practice questions |
