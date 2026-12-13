@@ -7,7 +7,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "oci-architect-exam-tutor"
-TARGETS = (ROOT / ".claude" / "skills" / NAME, ROOT / "skills" / NAME)
+TARGETS = (
+    ROOT / ".claude" / "skills" / NAME,
+    ROOT / "skills" / NAME,
+    ROOT / "directory" / NAME / "skills" / NAME,
+)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

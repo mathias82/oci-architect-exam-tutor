@@ -143,20 +143,21 @@ Official setup guides: [GitHub Copilot Agent Skills](https://docs.github.com/en/
 
 ## Maintaining the shared package
 
-The root `SKILL.md` and `references/` are the source of truth, retained for existing installations and generic Agent Skills clients. The `.claude/skills/oci-architect-exam-tutor/` package is a self-contained generated mirror for both Copilot and Claude. The `skills/oci-architect-exam-tutor/` mirror is for skills CLI, GitHub CLI and the repository-hosted Claude Code marketplace. After editing the root skill/references, run:
+The root `SKILL.md` and `references/` are the source of truth, retained for existing installations and generic Agent Skills clients. The `.claude/skills/oci-architect-exam-tutor/` package is a self-contained generated mirror for both Copilot and Claude. The `skills/oci-architect-exam-tutor/` mirror is for skills CLI, GitHub CLI and the repository-hosted Claude Code marketplace. The script also mirrors study content into `directory/oci-architect-exam-tutor/skills/oci-architect-exam-tutor/`, an isolated, script-free package intended for the Anthropic Directory submission. After editing the root skill/references, run:
 
 ```sh
 python3 scripts/sync_skill.py
 python3 scripts/sync_skill.py --check
 ```
 
-Commit the updated source and both mirrors together. Bump the plugin version in `.claude-plugin/plugin.json` when publishing a newer marketplace version. No Python or scripts are needed to use the skill itself.
+Commit the updated source and all mirrors together. Bump the plugin version in `.claude-plugin/plugin.json` and the isolated directory plugin manifest when publishing a newer marketplace version. No Python or scripts are needed to use the skill itself.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | [SKILL.md](SKILL.md) | Canonical agent tutor instructions |
+| [Claude Directory package](directory/oci-architect-exam-tutor/README.md) | Isolated, script-free bundle for directory review |
 | [Marketplace manifest](.claude-plugin/marketplace.json) | Repository-hosted Claude Code plugin catalog |
 | [Portable marketplace skill](skills/oci-architect-exam-tutor/SKILL.md) | Skills CLI / GitHub CLI / Claude plugin package |
 | [Shared agent package](.claude/skills/oci-architect-exam-tutor/SKILL.md) | Ready-to-use GitHub Copilot / Claude Code skill |
