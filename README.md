@@ -1,4 +1,4 @@
-# OCI Architect Associate Exam Tutor — 1Z0-1072-26
+# OCI Architect Associate Exam Tutor
 
 An independent, documentation-based AI study skill for the **Oracle Cloud Infrastructure Architect Associate 2026** certification (**1Z0-1072-26**).
 
@@ -168,6 +168,10 @@ Commit the updated source and all mirrors together. Bump the plugin version in `
 | [Advanced exam scenarios](references/advanced-exam-scenarios.md) | 40 original, difficult mixed-topic scenarios |
 | [Volume Intensive](references/volume-intensive.md) | 26 OCI volume cases + 4 supplemental Linux storage cases |
 | [Sources](references/sources.md) | Documentation and learning references |
+
+## Privacy
+
+The plugin has no publisher-operated service or telemetry and does not transmit learner data to the publisher. See the [privacy policy](PRIVACY.md) for details.
 
 ## Community feedback
 

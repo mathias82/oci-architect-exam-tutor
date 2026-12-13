@@ -1,4 +1,4 @@
-# OCI Architect Exam Tutor
+# OCI Architect Associate Exam Tutor
 
 An independent learning plugin for Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26). Practice original scenarios, review weak topics, and get explanations for every option. Includes 180 original practice questions and 50 flashcards, plus source-backed theory and review guidance.
 
