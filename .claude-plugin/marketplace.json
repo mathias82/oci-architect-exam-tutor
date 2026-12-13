@@ -1,0 +1,17 @@
+{
+  "name": "mathias82-oci-study",
+  "owner": {
+    "name": "mathias82"
+  },
+  "metadata": {
+    "description": "Independent Oracle Cloud certification study tools."
+  },
+  "plugins": [
+    {
+      "name": "oci-architect-exam-tutor",
+      "source": "./",
+      "description": "Independent OCI Architect Associate (1Z0-1072-26) exam tutor with 180 original questions, difficult scenarios, strict grading and English explanations.",
+      "category": "learning"
+    }
+  ]
+}

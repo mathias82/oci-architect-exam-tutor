@@ -19,6 +19,33 @@ Current skill edition: **2026.2** (1Z0-1072-26). Future exam versions will be tr
 
 ## Installation
 
+### Quick install (Agent Skills CLI)
+
+Install the public skill directly from GitHub using the [Skills CLI](https://skills.sh/docs/cli) with your chosen agent when prompted:
+
+```sh
+npx skills add https://github.com/mathias82/oci-architect-exam-tutor --skill oci-architect-exam-tutor
+```
+
+For the GitHub CLI (version 2.90.0+ with `gh skill` support):
+
+```sh
+gh skill install mathias82/oci-architect-exam-tutor oci-architect-exam-tutor --scope user
+```
+
+### Claude Code marketplace
+
+In Claude Code, add this independent community marketplace, then install the plugin:
+
+```text
+/plugin marketplace add mathias82/oci-architect-exam-tutor
+/plugin install oci-architect-exam-tutor@mathias82-oci-study
+```
+
+The plugin exposes the namespaced skill `/oci-architect-exam-tutor:oci-architect-exam-tutor`. To avoid duplicate discovery, choose **one** installation method rather than installing both the plugin and a local skill copy. This is a repository-hosted marketplace, not an official Anthropic directory listing.
+
+For a clone-based installation, follow the options below.
+
 The same self-contained Agent Skill works in GitHub Copilot and Claude Code. Both recognize the [shared project skill directory](.claude/skills/oci-architect-exam-tutor/SKILL.md); there is no need to install two project copies or configure an MCP server.
 
 ### 1. Clone the repository
@@ -116,20 +143,22 @@ Official setup guides: [GitHub Copilot Agent Skills](https://docs.github.com/en/
 
 ## Maintaining the shared package
 
-The root `SKILL.md` and `references/` are the source of truth, retained for existing installations and generic Agent Skills clients. The `.claude/skills/oci-architect-exam-tutor/` package is a self-contained generated mirror for both Copilot and Claude. After editing the root skill/references, run:
+The root `SKILL.md` and `references/` are the source of truth, retained for existing installations and generic Agent Skills clients. The `.claude/skills/oci-architect-exam-tutor/` package is a self-contained generated mirror for both Copilot and Claude. The `skills/oci-architect-exam-tutor/` mirror is for skills CLI, GitHub CLI and the repository-hosted Claude Code marketplace. After editing the root skill/references, run:
 
 ```sh
 python3 scripts/sync_skill.py
 python3 scripts/sync_skill.py --check
 ```
 
-Commit the updated source and mirror together. No Python or scripts are needed to use the skill itself.
+Commit the updated source and both mirrors together. Bump the plugin version in `.claude-plugin/plugin.json` when publishing a newer marketplace version. No Python or scripts are needed to use the skill itself.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | [SKILL.md](SKILL.md) | Canonical agent tutor instructions |
+| [Marketplace manifest](.claude-plugin/marketplace.json) | Repository-hosted Claude Code plugin catalog |
+| [Portable marketplace skill](skills/oci-architect-exam-tutor/SKILL.md) | Skills CLI / GitHub CLI / Claude plugin package |
 | [Shared agent package](.claude/skills/oci-architect-exam-tutor/SKILL.md) | Ready-to-use GitHub Copilot / Claude Code skill |
 | [Theory](references/theory.md) | Comparison tables and important distinctions |
 | [Flashcards](references/flashcards.md) | 50 active-recall cards |
@@ -138,6 +167,10 @@ Commit the updated source and mirror together. No Python or scripts are needed t
 | [Advanced exam scenarios](references/advanced-exam-scenarios.md) | 40 original, difficult mixed-topic scenarios |
 | [Volume Intensive](references/volume-intensive.md) | 26 OCI volume cases + 4 supplemental Linux storage cases |
 | [Sources](references/sources.md) | Documentation and learning references |
+
+## Community feedback
+
+If you are studying for the exam, please [open an issue](https://github.com/mathias82/oci-architect-exam-tutor/issues/new) with the skill version, the practice mode, difficult concepts, ambiguous original questions, or documentation-backed corrections. Share aggregate results only if you wish; please do not post protected real-exam questions, screenshots, private scores, or candidate identifiers. There is no obligation to give positive feedback.
 
 ## Scope and accuracy
 

@@ -1,0 +1,19 @@
+{
+  "name": "oci-architect-exam-tutor",
+  "version": "2026.2.0",
+  "description": "Independent OCI Architect Associate (1Z0-1072-26) exam tutor with 180 original questions, difficult scenarios, strict grading and English explanations.",
+  "author": {
+    "name": "mathias82"
+  },
+  "homepage": "https://github.com/mathias82/oci-architect-exam-tutor",
+  "repository": "https://github.com/mathias82/oci-architect-exam-tutor",
+  "license": "MIT",
+  "keywords": [
+    "oci",
+    "oracle-cloud",
+    "certification",
+    "exam-prep",
+    "education",
+    "architect-associate"
+  ]
+}

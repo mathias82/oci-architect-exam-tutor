@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Synchronize and verify the portable Copilot/Claude project skill."""
+"""Synchronize and verify the project and marketplace skill packages."""
 import argparse
 from pathlib import Path
 import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / ".claude" / "skills" / "oci-architect-exam-tutor"
+NAME = "oci-architect-exam-tutor"
+TARGETS = (ROOT / ".claude" / "skills" / NAME, ROOT / "skills" / NAME)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -17,24 +18,29 @@ def main():
     if len(paths) == 1:
         parser.error("No reference Markdown files found")
     expected = set(paths)
-    actual = {p.relative_to(TARGET) for p in TARGET.rglob("*") if p.is_file()}
-    stale = actual - expected
-    changed = [p for p in paths if not (TARGET / p).is_file()
-               or (ROOT / p).read_bytes() != (TARGET / p).read_bytes()]
+    plans = []
+    for target in TARGETS:
+        actual = {p.relative_to(target) for p in target.rglob("*") if p.is_file()}
+        stale = actual - expected
+        changed = [p for p in paths if not (target / p).is_file()
+                   or (ROOT / p).read_bytes() != (target / p).read_bytes()]
+        plans.append((target, stale, changed))
     if args.check:
-        for p in sorted(stale | set(changed)):
-            print(f"Out of sync: {p}", file=sys.stderr)
-        return 1 if stale or changed else 0
-    # Do not silently remove unexpected files; report them for review.
-    if stale:
-        for p in sorted(stale):
-            print(f"Unexpected file: {p}", file=sys.stderr)
+        for target, stale, changed in plans:
+            for p in sorted(stale | set(changed)):
+                print(f"Out of sync: {(target / p).relative_to(ROOT)}", file=sys.stderr)
+        return int(any(stale or changed for _, stale, changed in plans))
+    if any(stale for _, stale, _ in plans):
+        for target, stale, _ in plans:
+            for p in sorted(stale):
+                print(f"Unexpected file: {(target / p).relative_to(ROOT)}", file=sys.stderr)
         return 1
-    for p in changed:
-        dest = TARGET / p
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / p, dest)
-    print(f"Shared skill: {len(paths)} files, {len(changed)} updated")
+    for target, _, changed in plans:
+        for p in changed:
+            dest = target / p
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / p, dest)
+        print(f"{target.relative_to(ROOT)}: {len(paths)} files, {len(changed)} updated")
     return 0
 
 if __name__ == "__main__":
