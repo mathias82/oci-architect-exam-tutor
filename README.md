@@ -6,7 +6,7 @@ Learn the architectural reasoning behind OCI decisions, rather than memorize exa
 
 ## Exam editions
 
-Current skill edition: **2026.2** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
+Current skill edition: **2026.2.1** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
 
 ## What's included
 
@@ -150,7 +150,7 @@ python3 scripts/sync_skill.py
 python3 scripts/sync_skill.py --check
 ```
 
-Commit updated source and generated mirrors together. When updating the Directory edition, editorially adapt the corresponding study files to keep it self-contained and run the check again. The check validates the directory file set, question IDs, answer keys and common prohibited text patterns; it is not Anthropic's official scanner. The two plugin manifests have independent versions; bump the applicable manifest when publishing a newer edition. No Python or scripts are needed to use the skill itself.
+Commit updated source and generated mirrors together. When updating the Directory edition, editorially adapt the corresponding study files to keep it self-contained and run the check again. The check validates the directory file set, question IDs, answer keys and common prohibited text patterns; it is not Anthropic's official scanner. Both plugin manifests use the same release version; bump both together when publishing a newer edition. The sync check rejects mismatched versions. The packages remain separate to meet each platform's requirements. No Python or scripts are needed to use the skill itself.
 
 ## Files
 

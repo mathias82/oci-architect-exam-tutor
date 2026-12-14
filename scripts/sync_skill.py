@@ -33,6 +33,10 @@ FLASHCARD = re.compile(r"^\| (F\d+) \|", re.MULTILINE)
 
 def check_directory(paths):
     errors = []
+    general_manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    directory_manifest = json.loads((DIRECTORY / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    if not general_manifest.get("version") or general_manifest["version"] != directory_manifest.get("version"):
+        errors.append("The general-purpose and Directory plugin versions must match")
     actual = {p.relative_to(DIRECTORY_SKILL)
               for p in DIRECTORY_SKILL.rglob("*") if p.is_file()}
     if actual != set(paths):
