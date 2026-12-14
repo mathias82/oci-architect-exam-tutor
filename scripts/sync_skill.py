@@ -37,6 +37,21 @@ def check_directory(paths):
     directory_manifest = json.loads((DIRECTORY / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     if not general_manifest.get("version") or general_manifest["version"] != directory_manifest.get("version"):
         errors.append("The general-purpose and Directory plugin versions must match")
+    # The Directory edition has its own references, but shares the setup rules.
+    canonical = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    bundled = (DIRECTORY_SKILL / "SKILL.md").read_text(encoding="utf-8")
+    menu = "Choose a difficulty for every new question session"
+    for title in ("English-only output", menu):
+        heading = "## " + title + "\n"
+        source = canonical.partition(heading)[2].split("\n## ", 1)[0].strip()
+        target = bundled.partition(heading)[2].split("\n## ", 1)[0].strip()
+        if not source or source != target:
+            errors.append(f"Missing or inconsistent tutor section: {title}")
+        if title == menu:
+            modes = re.findall(r"^\d+\. \*\*(\w+) \(", source, re.MULTILINE)
+            if modes != ["Easy", "Medium", "Exam", "Hard", "Adaptive"]:
+                errors.append("Unexpected difficulty menu")
+
     actual = {p.relative_to(DIRECTORY_SKILL)
               for p in DIRECTORY_SKILL.rglob("*") if p.is_file()}
     if actual != set(paths):
