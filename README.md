@@ -4,6 +4,8 @@ An independent, documentation-based AI study skill for the **Oracle Cloud Infras
 
 Learn the architectural reasoning behind OCI decisions, rather than memorize exam answer letters.
 
+**[Install from the official Claude Directory](https://claude.ai/customize/plugins/id/c26c18d1-dd96-4d8a-af10-27798cbdf806%40anthropic-plugin-directory?via=directory)** — published for Claude apps, Cowork and Claude Code.
+
 ## Exam editions
 
 Current skill edition: **2026.2.1** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
@@ -18,6 +20,10 @@ Current skill edition: **2026.2.1** (1Z0-1072-26). Future exam versions will be 
 - Direct links to official OCI documentation.
 
 ## Installation
+
+### Claude Directory (recommended for Claude users)
+
+Open the [OCI Architect Associate Exam Tutor listing](https://claude.ai/customize/plugins/id/c26c18d1-dd96-4d8a-af10-27798cbdf806%40anthropic-plugin-directory?via=directory) and install the plugin directly from the Claude Directory. This edition is self-contained and uses bundled study material with descriptive source citations. No manual ZIP upload or repository clone is required for the Directory installation.
 
 ### Quick install (Agent Skills CLI)
 
@@ -42,7 +48,7 @@ In Claude Code, add this independent community marketplace, then install the plu
 /plugin install oci-architect-exam-tutor@mathias82-oci-study
 ```
 
-The plugin exposes the namespaced skill `/oci-architect-exam-tutor:oci-architect-exam-tutor`. To avoid duplicate discovery, choose **one** installation method rather than installing both the plugin and a local skill copy. This is a repository-hosted marketplace, not an official Anthropic directory listing.
+The plugin exposes the namespaced skill `/oci-architect-exam-tutor:oci-architect-exam-tutor`. To avoid duplicate discovery, choose **one** installation method rather than installing both the plugin and a local skill copy. This is the separate repository-hosted marketplace installation method; use the Claude Directory link above for the published Directory edition.
 
 For a clone-based installation, follow the options below.
 
@@ -109,9 +115,9 @@ Copy-Item -Recurse -Force .claude/skills/oci-architect-exam-tutor "$HOME/.claude
 
 Restart the relevant agent or reload skills where supported. To update a project clone, run `git pull --ff-only`; to update a personal copy, recopy the complete folder after pulling. Avoid installing multiple copies into locations scanned by the same agent, since they may shadow one another.
 
-### 5. Claude.ai (web/desktop)
+### 5. Claude.ai (web/desktop, manual alternative)
 
-If custom Skills are enabled for your Claude account, package the full skill folder as a ZIP. From the repository root:
+Prefer the published Claude Directory installation above. If custom Skills are enabled for your Claude account, package the full skill folder as a ZIP. From the repository root:
 
 ```sh
 cd .claude/skills
@@ -157,7 +163,7 @@ Commit updated source and generated mirrors together. When updating the Director
 | File | Purpose |
 |---|---|
 | [SKILL.md](SKILL.md) | Canonical agent tutor instructions |
-| [Claude Directory package](directory/oci-architect-exam-tutor/README.md) | Isolated, script-free bundle for directory review |
+| [Claude Directory package](directory/oci-architect-exam-tutor/README.md) | Isolated, script-free bundle for the published Claude Directory edition |
 | [Marketplace manifest](.claude-plugin/marketplace.json) | Repository-hosted Claude Code plugin catalog |
 | [Portable marketplace skill](skills/oci-architect-exam-tutor/SKILL.md) | Skills CLI / GitHub CLI / Claude plugin package |
 | [Shared agent package](.claude/skills/oci-architect-exam-tutor/SKILL.md) | Ready-to-use GitHub Copilot / Claude Code skill |
