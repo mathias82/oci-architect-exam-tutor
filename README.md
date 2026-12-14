@@ -8,12 +8,12 @@ Learn the architectural reasoning behind OCI decisions, rather than memorize exa
 
 ## Exam editions
 
-Current skill edition: **2026.2.1** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
+Current skill edition: **2026.3.0** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
 
 ## What's included
 
 - 180 original scenario-based practice questions: 60 hard (including 10 integrated expert scenarios), 50 mixed, 40 advanced exam-oriented, 26 OCI volume-intensive, and 4 supplemental Linux storage drills, with English explanations and documentation links.
-- Hard Scenario mode by default: realistic constraints, credible near-miss distractors, source-backed full explanations, and answer-position/length-bias checks.
+- Learner-selected difficulty: Easy, Medium, Exam, Hard or Adaptive. No forced difficulty; every level retains strict grading, full explanations and answer-position/length-bias checks.
 - 50 active-recall flashcards.
 - Focused theory, exam traps and comparison tables for IAM, networking, compute, storage, and security.
 - Adaptive one-question-at-a-time coaching, exact-match multi-select grading, spaced repetition, and unseen-mock readiness tracking.
@@ -133,9 +133,28 @@ In Claude, open **Customize > Skills**, choose **+ > Create skill > Upload a ski
 
 Use this prompt in either assistant:
 
-> Use the OCI Architect Exam Tutor skill. Use Hard Scenario mode. Ask 50 difficult original questions, including at least 10 integrated expert cases, one at a time, grade strictly, explain every correct and incorrect option individually in English before advancing (one labeled rationale per displayed choice), track my mistakes, and prioritize my weak topics. Do not reveal the answers until I respond.
+> Use the OCI Architect Exam Tutor skill. Let me choose the difficulty. Ask 50 original questions, one at a time, grade strictly, explain every correct and incorrect option individually in English before advancing (one labeled rationale per displayed choice), track my mistakes, and prioritize my weak topics. Do not reveal the answers until I respond.
+
+## Difficulty selection
+
+Choose one before starting a new question session. Select a different level between questions without losing progress.
+
+| Mode | Practice style |
+|---|---|
+| Easy | Core concepts and short, single-service scenarios |
+| Medium | Realistic common architecture decisions with moderate constraints |
+| Exam | Fixed mixed practice: about 20% Easy, 60% Medium and 20% Hard; a tutor-designed distribution, not actual exam calibration |
+| Hard | Challenging scenarios and complex integrated cases |
+| Adaptive | Starts Medium and adjusts after every 10 graded questions based on the learner's performance |
+
+You may also select Weak Topics or Volume Intensive independently. Fixed timed Exam mocks remain separate from adaptive coaching for readiness tracking. Strict grading and English explanations for every answer choice apply to every difficulty.
 
 Other examples:
+
+- Start 20 Easy questions on IAM and Block Volume.
+- Start a 50-question Medium session, one question at a time.
+- Start a fixed Exam mode mock with 50 new questions.
+- Use Adaptive mode for 50 questions and show my results by difficulty.
 
 - Run an unseen 50-question hard mixed mock exam with integrated expert cases and grade it only after I finish.
 - Compare OCI NAT Gateway, Service Gateway, Internet Gateway and DRG, then quiz me on realistic private-network scenarios.
@@ -170,7 +189,7 @@ Commit updated source and generated mirrors together. When updating the Director
 | [Theory](references/theory.md) | Comparison tables and important distinctions |
 | [Flashcards](references/flashcards.md) | 50 active-recall cards |
 | [Scenarios](references/scenarios.md) | 50 original practice questions |
-| [Hard scenario bank](references/hard-scenarios.md) | 60 difficult cases, including 10 integrated expert scenarios; default hard practice |
+| [Hard scenario bank](references/hard-scenarios.md) | 60 difficult cases, including 10 integrated expert scenarios; Hard-level practice |
 | [Advanced exam scenarios](references/advanced-exam-scenarios.md) | 40 original, difficult mixed-topic scenarios |
 | [Volume Intensive](references/volume-intensive.md) | 26 OCI volume cases + 4 supplemental Linux storage cases |
 | [Sources](references/sources.md) | Documentation and learning references |

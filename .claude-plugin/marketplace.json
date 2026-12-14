@@ -10,7 +10,7 @@
     {
       "name": "oci-architect-exam-tutor",
       "source": "./",
-      "description": "Independent OCI Architect Associate (1Z0-1072-26) exam tutor with 180 original questions, difficult scenarios, strict grading and English explanations.",
+      "description": "Independent OCI Architect Associate (1Z0-1072-26) exam tutor with 180 original questions, selectable difficulty, strict grading and English explanations.",
       "category": "learning"
     }
   ]
