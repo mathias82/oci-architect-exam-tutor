@@ -8,11 +8,12 @@ Learn the architectural reasoning behind OCI decisions, rather than memorize exa
 
 ## Exam editions
 
-Current skill edition: **2026.3.0** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
+Current skill edition: **2026.3.1** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
 
 ## What's included
 
 - 180 original scenario-based practice questions: 60 hard (including 10 integrated expert scenarios), 50 mixed, 40 advanced exam-oriented, 26 OCI volume-intensive, and 4 supplemental Linux storage drills, with English explanations and documentation links.
+- English-only tutor output, including the setup menu, question count, weak topics and feedback, even when the learner writes in another language.
 - Learner-selected difficulty: Easy, Medium, Exam, Hard or Adaptive. No forced difficulty; every level retains strict grading, full explanations and answer-position/length-bias checks.
 - 50 active-recall flashcards.
 - Focused theory, exam traps and comparison tables for IAM, networking, compute, storage, and security.
