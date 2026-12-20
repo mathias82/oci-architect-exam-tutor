@@ -1,6 +1,6 @@
 # OCI Architect Associate Exam Tutor for Claude (1Z0-1072-26)
 
-Prepare for the **Oracle Cloud Infrastructure (OCI) Architect Associate** exam with 180 original practice questions and drills, 50 flashcards and adaptive mock exams. This independent, open-source Claude plugin explains every option in English and tracks the topics you miss.
+Prepare for the **Oracle Cloud Infrastructure (OCI) Architect Associate** exam with 180 original practice questions and drills, 50 flashcards and mock exams and adaptive practice. This independent, open-source Claude plugin explains every option in English and tracks the topics you miss.
 
 **[Install in Claude](https://claude.ai/customize/plugins/id/c26c18d1-dd96-4d8a-af10-27798cbdf806%40anthropic-plugin-directory?via=directory)** · [Claude Code and other installation options](#installation) · [Choose a difficulty](#difficulty-selection)
 
@@ -31,7 +31,7 @@ A compute instance in a private subnet needs to read objects from OCI Object Sto
 
 ## Exam editions
 
-Current skill edition: **2026.3.2** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
+Current skill edition: **2026.3.3** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
 
 ## What's included
 

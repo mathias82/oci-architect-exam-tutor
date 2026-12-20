@@ -1,7 +1,7 @@
 {
   "name": "oci-architect-exam-tutor",
-  "version": "2026.3.2",
-  "description": "Independent AI tutor for OCI Architect Associate certification (current exam: 1Z0-1072-26). Selectable difficulty, original scenario questions, strict grading, flashcards and detailed explanations.",
+  "version": "2026.3.3",
+  "description": "Prepare for Oracle Cloud Infrastructure (OCI) Architect Associate (1Z0-1072-26) with 180 original questions and drills, mock exams and 50 flashcards. Get detailed feedback from an independent AI tutor.",
   "author": {
     "name": "mathias82"
   },
@@ -11,10 +11,14 @@
   "keywords": [
     "oci",
     "oracle-cloud",
+    "oracle-cloud-infrastructure",
+    "architect-associate",
+    "1z0-1072-26",
     "certification",
     "exam-prep",
-    "education",
-    "architect-associate"
+    "practice-questions",
+    "mock-exam",
+    "flashcards"
   ],
   "displayName": "OCI Architect Associate Exam Tutor",
   "privacyPolicyUrl": "https://github.com/mathias82/oci-architect-exam-tutor/blob/main/PRIVACY.md",
