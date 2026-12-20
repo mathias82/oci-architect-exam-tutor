@@ -1,6 +1,6 @@
 {
   "name": "oci-architect-exam-tutor",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "description": "Independent AI tutor for OCI Architect Associate certification (current exam: 1Z0-1072-26). Selectable difficulty, original scenario questions, strict grading, flashcards and detailed explanations.",
   "author": {
     "name": "mathias82"

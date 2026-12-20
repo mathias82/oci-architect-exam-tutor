@@ -8,7 +8,7 @@ Learn the architectural reasoning behind OCI decisions, rather than memorize exa
 
 ## Exam editions
 
-Current skill edition: **2026.3.1** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
+Current skill edition: **2026.3.2** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
 
 ## What's included
 
