@@ -1,10 +1,33 @@
-# OCI Architect Associate Exam Tutor
+# OCI Architect Associate Exam Tutor for Claude (1Z0-1072-26)
 
-An independent, documentation-based AI study skill for the **Oracle Cloud Infrastructure Architect Associate 2026** certification (**1Z0-1072-26**).
+Prepare for the **Oracle Cloud Infrastructure (OCI) Architect Associate** exam with 180 original practice questions and drills, 50 flashcards and adaptive mock exams. This independent, open-source Claude plugin explains every option in English and tracks the topics you miss.
 
-Learn the architectural reasoning behind OCI decisions, rather than memorize exam answer letters.
+**[Install in Claude](https://claude.ai/customize/plugins/id/c26c18d1-dd96-4d8a-af10-27798cbdf806%40anthropic-plugin-directory?via=directory)** · [Claude Code and other installation options](#installation) · [Choose a difficulty](#difficulty-selection)
 
-**[Install from the official Claude Directory](https://claude.ai/customize/plugins/id/c26c18d1-dd96-4d8a-af10-27798cbdf806%40anthropic-plugin-directory?via=directory)** — published for Claude apps, Cowork and Claude Code.
+## Start your first OCI practice test
+
+After installation, paste this prompt into Claude.
+
+> Use OCI Architect Associate Exam Tutor. Give me 10 Exam-level questions on IAM, VCN routing, Compute and Block Volume. Ask one at a time. After each answer, explain why each option is right or wrong. Finish with my score and three topics to review.
+
+For a focused review, try this follow-up in the same conversation.
+
+> Give me five new Adaptive questions on the topics I missed. Change the scenarios and ask me to explain my reasoning before you grade each answer.
+
+### Sample OCI networking question
+
+A compute instance in a private subnet needs to read objects from OCI Object Storage in the same region. Traffic must stay on the Oracle network. Which gateway should the subnet's route table target?
+
+- A. Internet gateway
+- B. NAT gateway
+- C. Service gateway
+
+<details>
+<summary>Show answer and explanation</summary>
+
+**C. Service gateway.** Route traffic for the regional Object Storage service to the service gateway. An internet gateway requires a public IP on the instance for direct internet access. A NAT gateway provides outbound internet access. Neither is needed for this private service route. The instance still needs permission to read the objects.
+
+</details>
 
 ## Exam editions
 
