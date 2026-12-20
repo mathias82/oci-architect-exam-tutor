@@ -4,6 +4,22 @@ Prepare for the **Oracle Cloud Infrastructure (OCI) Architect Associate** exam w
 
 **[Install in Claude](https://claude.ai/customize/plugins/id/c26c18d1-dd96-4d8a-af10-27798cbdf806%40anthropic-plugin-directory?via=directory)** · [Claude Code and other installation options](#installation) · [Choose a difficulty](#difficulty-selection)
 
+[How I passed OCI Architect Associate using an AI tutor I built](docs/oci-architect-associate-study-guide.md) · Try a two-route networking exercise before installing.
+
+## Choose your first OCI practice session
+
+| Send this in chat | What you get |
+|---|---|
+| `quick start` | Five Medium questions |
+| `diagnostic` | Ten questions across five domains |
+| `daily challenge` | Three questions on demand |
+| `progress` | Your score by topic and next reviews |
+| `study plan` | A plan based on your time and missed concepts |
+| `readiness` | Evidence from three eligible mock exams |
+| `save progress` / `restore progress` | A summary you can carry into another chat |
+| `professional practice` | Three separately scored architecture cases in preview, without full Professional exam coverage |
+| `exit tutor` | Return to normal chat |
+
 ## Start or stop a session
 
 After adding the plugin, select **Try in chat** and send this message.
@@ -39,7 +55,7 @@ A compute instance in a private subnet needs to read objects from OCI Object Sto
 
 ## Exam editions
 
-Current skill edition: **2026.3.4** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
+Current skill edition: **2026.4.0** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
 
 ## What's included
 

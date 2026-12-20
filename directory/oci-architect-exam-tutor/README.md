@@ -12,6 +12,20 @@ Not affiliated with Oracle or endorsed by Oracle. Contains no protected examinat
 
 MIT license for original materials.
 
+## Choose your first OCI practice session
+
+| Send this in chat | What you get |
+|---|---|
+| `quick start` | Five Medium questions |
+| `diagnostic` | Ten questions across five domains |
+| `daily challenge` | Three questions on demand |
+| `progress` | Your score by topic and next reviews |
+| `study plan` | A plan based on your time and missed concepts |
+| `readiness` | Evidence from three eligible mock exams |
+| `save progress` / `restore progress` | A summary you can carry into another chat |
+| `professional practice` | Three separately scored architecture cases in preview, without full Professional exam coverage |
+| `exit tutor` | Return to normal chat |
+
 ## Start or stop a session
 
 After adding the plugin, select **Try in chat** and send this message.
