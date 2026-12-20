@@ -1,6 +1,6 @@
 # How I passed OCI Architect Associate using an AI tutor I built
 
-I failed the OCI Architect Associate exam before I passed it. On one attempt I scored 44%. The most uncomfortable part of studying was getting an answer right and still being unsure whether I could explain it.
+I failed the OCI Architect Associate exam before I passed it. The most uncomfortable part of studying was getting an answer right and still being unsure whether I could explain it.
 
 I built an open-source tutor for Claude and GitHub Copilot to change the way I practised. My rule was simple. If I could remember the answer letter, I needed a different scenario.
 
