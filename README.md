@@ -4,6 +4,14 @@ Prepare for the **Oracle Cloud Infrastructure (OCI) Architect Associate** exam w
 
 **[Install in Claude](https://claude.ai/customize/plugins/id/c26c18d1-dd96-4d8a-af10-27798cbdf806%40anthropic-plugin-directory?via=directory)** · [Claude Code and other installation options](#installation) · [Choose a difficulty](#difficulty-selection)
 
+## Start or stop a session
+
+After adding the plugin, select **Try in chat** and send this message.
+
+> Use OCI Architect Associate Exam Tutor. Quick start.
+
+You'll get five Medium questions across OCI topics, one at a time. Type **exit tutor** at any point to return to normal chat. The unanswered question won't affect your score. In chat, **exit** and **έξοδος** also work. In Claude Code, use **exit tutor** because the app reserves the slash command for leaving the CLI.
+
 ## Start your first OCI practice test
 
 After installation, paste this prompt into Claude.
@@ -31,7 +39,7 @@ A compute instance in a private subnet needs to read objects from OCI Object Sto
 
 ## Exam editions
 
-Current skill edition: **2026.3.3** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
+Current skill edition: **2026.3.4** (1Z0-1072-26). Future exam versions will be tracked in releases while this repository keeps its stable name.
 
 ## What's included
 

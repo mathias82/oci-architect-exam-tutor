@@ -41,7 +41,7 @@ def check_directory(paths):
     canonical = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     bundled = (DIRECTORY_SKILL / "SKILL.md").read_text(encoding="utf-8")
     menu = "Choose a difficulty for every new question session"
-    for title in ("English-only output", menu):
+    for title in ("Start and exit the tutor", "English-only output", menu):
         heading = "## " + title + "\n"
         source = canonical.partition(heading)[2].split("\n## ", 1)[0].strip()
         target = bundled.partition(heading)[2].split("\n## ", 1)[0].strip()

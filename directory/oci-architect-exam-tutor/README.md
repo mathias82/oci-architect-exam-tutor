@@ -11,3 +11,12 @@ The plugin contains Markdown study materials only. It does not require a cloud t
 Not affiliated with Oracle or endorsed by Oracle. Contains no protected examination questions, exam dumps, or pass guarantee. Feedback is welcome through the public project issue tracker.
 
 MIT license for original materials.
+
+## Start or stop a session
+
+After adding the plugin, select **Try in chat** and send this message.
+
+> Use OCI Architect Associate Exam Tutor. Quick start.
+
+You'll get five Medium questions across OCI topics, one at a time. Type **exit tutor** at any point to return to normal chat. The unanswered question won't affect your score. In chat, **exit** and **έξοδος** also work. In Claude Code, use **exit tutor** because the app reserves the slash command for leaving the CLI.
+
